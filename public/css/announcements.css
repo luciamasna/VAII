@@ -21,22 +21,21 @@
 
 /*--------------------spravovanie oznamov--------------------*/
 
-/*vzhlad button spravovat oznamy a upravit*/
+/*vzhlad tlacidiel na spravovanie*/
 .manage_button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background-color: var(--color-primary-card);
     color: var(--color-white);
     padding: 12px 20px;
-    border-radius: 8px;
-    text-decoration: none;
-}
-.delete_button {
-    background-color: var(--color-primary-card);
-    color: var(--color-white);
     border: none;
     border-radius: 8px;
-    padding: 12px 20px;
+    text-decoration: none;
+    font: inherit;
+    line-height: 1.2;
     cursor: pointer;
+    box-sizing: border-box;
 }
 
 /* Nadpis jedneho oznamu a tlacidla Upravit, Vymazat - rozlozenie */

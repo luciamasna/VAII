@@ -1,4 +1,5 @@
 <?php
+/** @var \Framework\Support\LinkGenerator $link */
 ?>
 
 <main class="page_main">
@@ -19,6 +20,7 @@
                         <?= e($announcement->getTitle()) ?>
                     </h2>
                     <p>
+                        <!-- nl2br() funkcia prekonvertuje znaky noveho riadku na <br> tagy, aby sa text oznamu zobrazil s novymi riadkami -->
                         <?= nl2br(e($announcement->getText())) ?>
                     </p>
                     <p class="announcement_date">

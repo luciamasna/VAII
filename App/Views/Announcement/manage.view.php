@@ -24,10 +24,14 @@
                                class="manage_button">
                                 Upraviť
                             </a>
+                            <!-- Formulár pre vymazanie oznamu -->
+                            <form method="post" action="<?= $link->url('announcement.delete') ?>">
+                                <input type="hidden" name="id" value="<?= e($announcement->getId()) ?>">
 
-                            <button type="button" class="delete_button">
-                                Vymazať
-                            </button>
+                                <button type="submit" class="manage_button">
+                                    Vymazať
+                                </button>
+                            </form>
                         </div>
                     </div>
                     <p>
