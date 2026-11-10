@@ -14,8 +14,9 @@
     <!-- asset automaticky vytvori cetu ku tomu suboru -->
     <link rel="stylesheet" href="<?= $link->asset('css/common.css') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/home.css') ?>">
-    <link rel="stylesheet" href="<?= $link->asset('css/pacientDashboard.css') ?>">
+    <link rel="stylesheet" href="<?= $link->asset('css/patientDashboard.css') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/announcements.css') ?>">
+    <link rel="stylesheet" href="<?= $link->asset('css/patients.css') ?>">
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <title>Zubná ambulancia</title>
@@ -43,7 +44,8 @@
                 <li>Cenník</li>
                 <li>Kariéra</li>
                 <li>Kontakt</li>
-                <li><a href="<?= $link->url('pacient.index') ?>">Môj účet</a></li>
+                <li><a href="<?= $link->url('patientDashboard.index') ?>">Môj účet</a></li>
+                <li><a href="<?= $link->url('patient.index') ?>">Pacienti</a></li>
             </ul>
         </nav>
 

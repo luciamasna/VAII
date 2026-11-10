@@ -6,7 +6,7 @@
 
 <!-----------Hlavna cast stranky - Kalendar---------->
 <main class = "page_main">
-        <div class = "pacientDashboard_main">
+        <div class = "patientDashboard_main">
             <h1>Rezervácia termínov</h1>
             <table class = "calendar">
                 <caption>Október 2026</caption>
