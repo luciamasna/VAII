@@ -8,6 +8,7 @@ use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
+use App\Models\Appointment;
 
 class PatientController extends BaseController
 {
@@ -16,21 +17,10 @@ class PatientController extends BaseController
         try {
             //pokusi sa nacitat vsetkych pacientov z DB
             $patients = Patient::getAll();
-            //potrebujem si nacitat oznamy z databazy a zobrazit ich na hlavnej stranke
-            $announcements = Announcement::getAll();
-
-            //zoradim oznamy podla id zostupne, aby sa najnovsi oznam zobrazil ako prvy
-            usort($announcements, function ($a, $b) {
-                return $b->getId() <=> $a->getId();//tu porovnava id oznamov a zoradi ich zostupne
-            });
-
-            //vyberiem len 3 najnovsie oznamy
-            $latestAnnouncements = array_slice($announcements, 0, 3);
 
             //ako parameter do html() sa posle pole, ktore obsahuje vsetkych pacientov
             return $this->html([
                 'patients' => $patients,
-                'latestAnnouncements' => $latestAnnouncements,
             ]);
 
         } catch (\Exception $e) {
@@ -93,9 +83,21 @@ class PatientController extends BaseController
 
     public function delete(Request $request): Response
     {
-        //najde pacienta v databaze podla id z requestu
         $patient = $this->findPatient($request);
-        //vymaze pacienta z databazy
+
+        // Načíta všetky termíny
+        $appointments = Appointment::getAll();
+
+        // Uvoľní termíny patriace vymazávanému pacientovi
+        foreach ($appointments as $appointment) {
+            if ($appointment->getPatientId() === $patient->getId()) {
+                $appointment->setPatientId(null);
+                $appointment->setReason(null);
+                $appointment->save();
+            }
+        }
+
+        // Vymaže pacienta až po uvoľnení jeho termínov
         $patient->delete();
 
         return $this->redirect($this->url('patient.manage'));

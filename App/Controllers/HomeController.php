@@ -41,6 +41,7 @@ class HomeController extends BaseController
      */
     public function index(Request $request): Response
     {
+        //---------------------------------na bocny panel-------------------------------
         //potrebujem si nacitat oznamy z databazy a zobrazit ich na hlavnej stranke
         try {
             $announcements = Announcement::getAll();
@@ -54,6 +55,7 @@ class HomeController extends BaseController
 
         //vyberiem len 3 najnovsie oznamy
         $latestAnnouncements = array_slice($announcements, 0, 3);
+        //-------------------------------------------------------------------------------
         //request je HTTP poziadavka
         //response je HTML odpoved
         //html() je metoda z BaseController, ktora vracia HTML odpoved

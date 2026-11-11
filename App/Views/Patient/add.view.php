@@ -1,6 +1,6 @@
 <?php
 
-/** @var \App\Models\Announcement $patient */
+/** @var \App\Models\Patient $patient */
 /** @var \Framework\Support\LinkGenerator $link */
 
 ?>

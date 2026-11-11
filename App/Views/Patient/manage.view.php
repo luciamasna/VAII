@@ -1,7 +1,7 @@
 <?php
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
-
+<!-- uz spravovanie pacientov-->
 <main class="page_main">
     <div class="patients_main">
         <div class="patients_header">

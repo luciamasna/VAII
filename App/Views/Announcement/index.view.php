@@ -1,7 +1,8 @@
 <?php
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
-
+<!-- zobrazuje sa kazdemu len ak je prihlasena zubna asistentka/lekar, tak mozu spravovat oznamy-->
+<!-- do buducna upravit ako su pacienti ze zubnej asistentke sa nebude ukazovat bocny panel lebo naco ale pacientovi ano-->
 <main class="page_main">
     <div class="announcements_main">
         <div class="announcements_header">

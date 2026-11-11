@@ -16,21 +16,22 @@ class AnnouncementController extends BaseController
             //pokusi sa nacitat vsetky oznamy z DB
             $announcements = Announcement::getAll();
 
-        //zoradim oznamy podla id zostupne, aby sa najnovsi oznam zobrazil ako prvy
-        //function ($a, $b) je callback, ktora porovnava id oznamov
-        // a vracia -1, 0 alebo 1 podla toho, ci je $a mensi, rovny alebo vacsi ako $b
-        usort($announcements, function ($a, $b) {
-            return $b->getId() <=> $a->getId();//tu porovnava id oznamov a zoradi ich zostupne
-        });
+            //---------------------------------na bocny panel-------------------------------
+            //zoradim oznamy podla id zostupne, aby sa najnovsi oznam zobrazil ako prvy
+            //function ($a, $b) je callback, ktora porovnava id oznamov
+            // a vracia -1, 0 alebo 1 podla toho, ci je $a mensi, rovny alebo vacsi ako $b
+            usort($announcements, function ($a, $b) {
+                return $b->getId() <=> $a->getId();//tu porovnava id oznamov a zoradi ich zostupne
+            });
 
-        //vyberiem len 3 najnovsie oznamy
-        $latestAnnouncements = array_slice($announcements, 0, 3);
-
-        //ako parameter do html() sa posle pole, ktore obsahuje vsetky oznamy a 3 najnovsie oznamy
-        return $this->html([
-            'announcements' => $announcements,
-            'latestAnnouncements' => $latestAnnouncements
-        ]);
+            //vyberiem len 3 najnovsie oznamy
+            $latestAnnouncements = array_slice($announcements, 0, 3);
+            //-------------------------------------------------------------------------------
+            //ako parameter do html() sa posle pole, ktore obsahuje vsetky oznamy a 3 najnovsie oznamy
+            return $this->html([
+                'announcements' => $announcements,
+                'latestAnnouncements' => $latestAnnouncements
+            ]);
 
         } catch (\Exception $e) {
             throw new HttpException(500, "DB chyba: " . $e->getMessage());

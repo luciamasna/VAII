@@ -3,7 +3,7 @@
  * @var \Framework\Support\LinkGenerator $link
  */
 ?>
-
+<!-- profil prihlaseneho uzivatela-->
 <!-----------Hlavna cast stranky - Kalendar---------->
 <main class = "page_main">
         <div class = "patientDashboard_main">

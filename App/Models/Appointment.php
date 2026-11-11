@@ -8,7 +8,6 @@ class Appointment extends Model
 {
     //definule, ktore atributy mozu byt hromadne nastavene pri vytvarani alebo aktualizacii modelu
     protected static ?array $fillable = [
-        'patient_id',
         'appointment_date',
         'reason'
     ];
@@ -51,5 +50,13 @@ class Appointment extends Model
     public function setReason(?string $reason): void
     {
         $this->reason = $reason;
+    }
+    public function getPatient(): ?Patient
+    {
+        if ($this->patient_id === null) {
+            return null;
+        }
+
+        return Patient::getOne($this->patient_id);
     }
 }
