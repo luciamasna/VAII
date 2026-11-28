@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use DateTime;
+
 use Framework\Core\Model;
 
 class Announcement extends Model {

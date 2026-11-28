@@ -1,0 +1,200 @@
+
+//vytvorenie triedy kalendara
+class AppointmentCalendar {
+    //konstruktor prijima ako parameter HTML element, do ktoreho sa kalendar vykresli
+    constructor(calendarElement, timesElement, detailElement, appointments) {
+        this.calendarElement = calendarElement; //ulozenie referencie na HTML element
+        this.timesElement = timesElement; //ulozenie referencie na HTML element pre časy
+        this.detailElement = detailElement; //ulozenie referencie na HTML element pre detaily
+        this.appointments = appointments; //ulozenie referencie na zoznam terminov
+        this.calendar = null;//inicializacia premennej pre kalendar
+
+    }
+
+    //metoda na inicializaciu kalendara
+    init() {
+        //vytvorenie novej instancie FullCalendar a nastavenie počiatočného zobrazenia a udalostí
+        this.calendar = new FullCalendar.Calendar(this.calendarElement, {
+            initialView: 'dayGridMonth', //nastavenie počiatočného zobrazenia na mesiac
+            locale: 'sk', //nastavenie jazyka na slovenčinu
+            firstDay: 1, // pondelok bude prvym dnom v tyzdni
+            headerToolbar: { //nastavenie hornej listy kalendara
+                left: 'prev',
+                center: 'title',
+                right: 'next'
+            },
+            height: 'auto',
+            //events su vo fullcalendar polozky ktore sa maju zobrazit v bloku dna
+            events: this.createDayMarkers(),
+            //dataClick je event listener v kniznici , ktory sa spusti po kliknuti na den v kalendari
+            dateClick: (clickedDay) => {
+                //po kliknuti na den sa spusti metoda showAppointments, ktora zobrazi volne terminy v dany den
+                this.showAppointments(clickedDay.dateStr);
+            },
+            //eventClick je event listener v kniznici , ktory sa spusti po kliknuti na udalost(to co je v nutri dna) v kalendari
+            eventClick: (info) => this.showAppointments(info.event.startStr)
+        });
+
+        this.calendar.render();//vykreslenie kalendara do HTML elementu
+    }
+    createDayMarkers() {
+        const events = [];
+        //prejde vsetky terminy a ak je termin volny tak do events sa prida event s nazvom "Voľné termíny" a farbou "green"
+        //to je oznacenie ze v dany den su volne terminy
+        this.appointments.forEach((appointment) => {
+            if (appointment.patient_name === null) {
+                const date = appointment.appointment_date.substring(0, 10);
+
+                //kontrola, ci uz v poli events nie je event s rovnakym datumom, ak nie je tak sa prida novy event
+                if (!events.some((event) => event.start === date)) {
+                    events.push({
+                        title: 'Voľné',
+                        start: date,
+                        allDay: true,
+                        color: 'green'
+                    });
+                }
+            }
+        });
+
+        return events;
+    }
+
+
+    showAppointments(date) {
+        this.highlightDay(date);
+        //filtruje vsetky terminy a vyberie len tie, ktore sa zhoduju s danym datumom
+        const dayAppointments = this.appointments.filter((appointment) =>
+            appointment.appointment_date.substring(0, 10) === date
+        );
+        //vycistenie obsahu elementu pre casy pred zobrazenim novych casov
+        this.timesElement.textContent = '';
+        this.detailElement.textContent = '';
+
+        //pridanie nadpisu s datumom pred tlacidla s casmi
+        const heading = document.createElement('h2');
+        heading.textContent = 'Termíny – ' + date.split('-').reverse().join('.');
+        this.timesElement.append(heading);
+
+        if (dayAppointments.length === 0) {
+            const message = document.createElement('p');
+            message.textContent = 'Na tento deň nie sú vytvorené žiadne termíny.';
+            this.timesElement.append(message);
+            return;
+        }
+
+        //pre kazdy termin sa vytvori button s casom a prida sa do elementu pre casy
+        dayAppointments.forEach((appointment) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = appointment.appointment_date.substring(11, 16);
+
+            button.classList.add('appointment_time');
+
+            if (appointment.patient_name === null) {
+                button.classList.add('appointment_free');
+            } else {
+                button.classList.add('appointment_occupied');
+            }
+
+            //pridanie tlacidla do elementu pre casy
+            this.timesElement.append(button);
+            //prida event listener na tlacidlo, ktory po kliknuti spusti metodu showAppointmentDetail s danym terminom
+            button.addEventListener('click', () => this.showAppointmentDetail(appointment));
+
+
+        });
+    }
+
+    showAppointmentDetail(appointment) {
+        this.detailElement.textContent = '';
+
+        const heading = document.createElement('h2');
+        heading.textContent = 'Detail termínu';
+
+        const date = document.createElement('p');
+        date.textContent = 'Dátum: ' + appointment.appointment_date.substring(0, 10).split('-').reverse().join('.');
+
+        const time = document.createElement('p');
+        time.textContent = 'Čas: ' + appointment.appointment_date.substring(11, 16);
+
+        const status = document.createElement('p');
+
+        if (appointment.patient_name === null) {
+            status.textContent = 'Stav: Voľný';
+        } else {
+            status.textContent = 'Stav: Obsadený';
+        }
+
+        this.detailElement.append(heading, date, time, status);
+
+        if (appointment.patient_name !== null) {
+            const patient = document.createElement('p');
+            patient.textContent = 'Pacient: ' + appointment.patient_name;
+
+            const reason = document.createElement('p');
+            reason.textContent = 'Typ: ' + (appointment.reason ?? 'Neuvedený');
+
+            this.detailElement.append(patient, reason);
+        }
+        const editButton = document.createElement('a');
+        editButton.href = appointment.edit_url;
+        editButton.textContent = 'Upraviť';
+        editButton.classList.add('manage_button');
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.textContent = 'Vymazať';
+        deleteButton.classList.add('manage_button');
+
+        deleteButton.addEventListener('click', () => {
+            appointment.delete_form.requestSubmit();
+        });
+
+        this.detailElement.append(editButton, deleteButton);
+    }
+    highlightDay(date) {
+        const days = this.calendarElement.querySelectorAll('.fc-daygrid-day');
+
+        days.forEach((day) => {
+            day.classList.remove('selected_day');
+
+            if (day.getAttribute('data-date') === date) {
+                day.classList.add('selected_day');
+            }
+        });
+    }
+
+}
+
+//pridanie event listenera, ktory spusti inicializaciu kalendara po nacitani DOM
+document.addEventListener('DOMContentLoaded', () => {
+
+    const calendarElement = document.querySelector('#appointment-calendar');
+    const timesElement = document.querySelector('#appointment-times');
+    const detailElement = document.querySelector('#appointment-detail');
+    //kontrola, ci sa nasiel element s id appointment-calendar, ak nie, metoda sa ukonci
+    if (calendarElement === null || timesElement === null || detailElement === null) {
+        return;
+    }
+    const appointments = Array.from(document.querySelectorAll('.appointment'))
+        .map((appointment) => {
+            const date = appointment.querySelector('.appointment_date');
+            const patient = appointment.querySelector('.appointment_patient');
+            const reason = appointment.querySelector('.appointment_reason');
+            const editLink = appointment.querySelector('.appointment_edit');
+            const deleteForm = appointment.querySelector('.appointment_delete');
+
+            return {
+                appointment_date: date.dateTime,
+                patient_name: patient !== null ? patient.textContent.trim() : null,
+                reason: reason !== null ? reason.textContent.trim() : null,
+                edit_url: editLink.href,
+                delete_form: deleteForm
+            };
+        });
+
+//vytvorenie instancie triedy AppointmentCalendar a inicializacia kalendara
+    const appointmentCalendar = new AppointmentCalendar(calendarElement, timesElement, detailElement, appointments);
+    appointmentCalendar.init();
+});

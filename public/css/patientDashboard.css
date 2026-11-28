@@ -33,7 +33,7 @@
     text-align: center;/*nastavenie zarovnania textu v bunkach na stred*/
     vertical-align: middle;/*nastavenie zarovnania textu v bunkach na stred (zvislo)*/
     border-radius: 6px;/*nastavenie zaoblenia hran buniek*/
-    background-color: #DDDDDD;
+    background-color: var(--color-grey);
     color: #657575;
 }
 .full_day_name {

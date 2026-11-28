@@ -29,22 +29,6 @@ class AppointmentController extends BaseController
         }
     }
 
-    public function manage(Request $request): Response
-    {
-        try {
-            //pokusi sa nacitat vsetkych pacientov z DB
-            $appointments = Appointment::getAll();
-
-            //ako parameter do html() sa posle pole, ktore obsahuje vsetkych pacientov
-            return $this->html([
-                'appointments' => $appointments
-            ]);
-
-        } catch (\Exception $e) {
-            throw new HttpException(500, "DB chyba: " . $e->getMessage());
-        }
-    }
-
     public function add(Request $request): Response {
         return $this->html( ['appointment' => new Appointment(),
                              'patients' => Patient::getAll()
@@ -75,7 +59,7 @@ class AppointmentController extends BaseController
 
         $appointment->save();
 
-        return $this->redirect($this->url('appointment.manage'));
+        return $this->redirect($this->url('appointment.index'));
     }
 
     private function findAppointment(Request $request): Appointment
@@ -104,6 +88,6 @@ class AppointmentController extends BaseController
         //vymaze pacienta z databazy
         $appointment->delete();
 
-        return $this->redirect($this->url('appointment.manage'));
+        return $this->redirect($this->url('appointment.index'));
     }
 }

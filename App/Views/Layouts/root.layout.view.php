@@ -18,8 +18,13 @@
     <link rel="stylesheet" href="<?= $link->asset('css/announcements.css') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/patients.css') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/appointments.css') ?>">
+    <link rel="stylesheet" href="<?= $link->asset('css/form.css') ?>">
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- prilozenie js scriptov-->
+    <!--prilozenie js kniznice pre kalendar-->
+    <script src="<?= $link->asset('js/libraries/fullcalendar/index.global.min.js') ?>"></script>
+    <script src="<?= $link->asset('js/appointmentCalendar.js') ?>"></script>
     <title>Zubná ambulancia</title>
 </head>
 <body>

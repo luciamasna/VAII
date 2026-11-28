@@ -1,19 +1,83 @@
-/*rozlozenie oznamov v hlavnej casti*/
-.appointment {
-    background-color: var(--color-card);
-    color: var(--color-text);
-    border-radius: 6px;
-    padding: 12px;
-    margin-bottom: 10px;
-}
-/*rozlozenie hornej casti oznamov v hlavnej casti*/
-.appointments_header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 15px;
+
+/* Odstranenie mriezky kalendara */
+#appointment-calendar {
+    --fc-border-color: transparent;
 }
 
+/* Vzhlad jednotlivych dni kalendara */
+#appointment-calendar .fc-daygrid-day-frame {
+    background-color: var(--color-grey);
+    border-radius: 10px;
+    margin: 4px;
+    min-height: 70px;
+}
+/* Zarovnanie cisla dna na stred */
+#appointment-calendar .fc-daygrid-day-top {
+    justify-content: center;
+}
+
+/* Vzhlad cisla dna */
+#appointment-calendar .fc-daygrid-day-number {
+    font-size: 22px;
+    font-weight: bold;
+    padding: 10px 0 0;
+    color: var(--color-text);
+}
+/* Pozadie dna s volnymi terminmi */
+#appointment-calendar .fc-daygrid-day-frame:has(.fc-event) {
+    background-color: var(--color-card);
+}
+
+/* Odstranenie farebneho pasika udalosti */
+#appointment-calendar .fc-daygrid-event {
+    background-color: transparent !important;
+    border: none;
+}
+/* Vzhlad textu oznacujuceho volne terminy */
+#appointment-calendar .fc-event-title {
+    text-align: center;
+    color: var(--color-primary-card);
+    font-size: 14px;
+    font-weight: normal;
+}
+/* Pozadie vybraneho dna */
+#appointment-calendar .selected_day .fc-daygrid-day-frame {
+    background-color: var(--color-primary-card);
+}
+
+/* Farba textu vybraneho dna */
+#appointment-calendar .selected_day .fc-daygrid-day-number,
+#appointment-calendar .selected_day .fc-event-title {
+    color: var(--color-white);
+}
+/* Vzhlad navigacnych tlacidiel kalendara */
+#appointment-calendar .fc-button-primary {
+    background-color: transparent;
+    border: none;
+    color: var(--color-primary-card);
+    border-radius: 8px;
+}
+
+/* Vzhlad tlacidiel pri prejdeni mysou */
+#appointment-calendar .fc-button-primary:hover {
+    background-color: var(--color-primary-card);
+    color: var(--color-white);
+}
+
+/* Velkost navigacnych sipok */
+#appointment-calendar .fc-button .fc-icon {
+    font-size: 24px;
+}
+
+#appointment-calendar {
+    --fc-border-color: transparent;
+    --fc-today-bg-color: transparent;
+}
+/* Zarovnanie textu Volne na stred */
+#appointment-calendar .fc-event-title-container {
+    text-align: center;
+    width: 100%;
+}
 
 /*--------------------spravovanie oznamov--------------------*/
 
@@ -41,33 +105,33 @@
     align-items: flex-start;
     gap: 15px;
 }
-
-/* Rozlozenie tlacidiel Upravit a Vymazat */
-.appointment_actions {
+.appointments_header {
     display: flex;
-    gap: 10px;
-    flex-shrink: 0;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
 }
 
-/*--------------------formular pre pridanie a upravu oznamu---------------------*/
-.form_group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 20px;
+
+
+.appointment_time {
+    padding: 15px 30px;
+    margin: 5px;
+    min-width: 100px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
 }
 
-.form_group input,
-.form_group textarea {
-    padding: 12px;
-    border: 1px solid var(--color-card);
-    border-radius: 8px;
-    font: inherit;
+.appointment_free {
+    background-color: var(--color-primary-card);
 }
 
-.form_actions {
-    display: flex;
-    gap: 10px;
+.appointment_occupied {
+    background-color: var(--color-grey);
 }
 
 

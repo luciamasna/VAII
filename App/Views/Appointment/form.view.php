@@ -2,14 +2,14 @@
 
 /** @var \App\Models\Appointment $appointment */
 /** @var \Framework\Support\LinkGenerator $link */
-/** @var \App\Controllers\AppointmentController $patients */
+/** @var \App\Models\Patient[] $patients */
 
 ?>
 
 <!-- method urcuje spôsob odosielania dát, a action urcuje URL, na ktorú sa form odosle -->
 <form method="post" action="<?= $link->url('appointment.save') ?>">
 
-    <!-- skryte pole pre ID pacienta, aby sa vedelo, ktorý pacient sa upravuje alebo ci to je novy pacient-->
+    <!-- skryte pole pre ID terminu, aby sa vedelo, ktorý pacient sa upravuje alebo ci to je novy pacient-->
     <input type="hidden" name="id" value="<?= e($appointment->getId() ?? '') ?>">
 
     <div class="form_group">
@@ -62,8 +62,8 @@
         <button type="submit"
                 class="manage_button"> Uložiť </button>
 
-        <!-- tlacidlo zrusit, ktore presmeruje na stranku spravy oznamov, lebo nechceme nic ulozit -->
-        <a href="<?= $link->url('appointment.manage') ?>" class="manage_button">
+        <!-- tlacidlo zrusit, ktore presmeruje na kalendar lebo nechceme nic ulozit -->
+        <a href="<?= $link->url('appointment.index') ?>" class="manage_button">
             Zrušiť
         </a>
 

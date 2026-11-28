@@ -2,37 +2,48 @@
 <!-- vidi iba zubna asistentka/lekar, lebo toto sluzi na spravu terminov, pacient to bude mat vo svojom profile-->
 <?php
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \App\Models\Appointment[] $appointments */
 ?>
+
 <main class="page_main">
     <div class="appointments_main">
         <div class="appointments_header">
             <h1>Termíny</h1>
-            <a href="<?= $link->url('appointment.manage') ?>" class="manage_button">
-                Spravovať termíny
+            <a href="<?= $link->url('appointment.add') ?>" class="manage_button">
+                Pridať termín
             </a>
         </div>
-        <!-- ak este niesu termíny tak nemam co vypisat-->
-        <?php if (empty($appointments)): ?>
-            <p>Momentálne nie sú zverejnené žiadne termíny.</p>
-        <?php else: ?>
+
+        <?php require __DIR__ . '/../Components/calendar.view.php'; ?>
+
+        <div hidden>
             <?php foreach ($appointments as $appointment): ?>
                 <?php $patient = $appointment->getPatient(); ?>
 
                 <article class="appointment">
-                    <h2>
-                        <?= e(date('d.m.Y H:i', strtotime($appointment->getAppointmentDate()))) ?>
-                    </h2>
+                    <time class="appointment_date"
+                          datetime="<?= e($appointment->getAppointmentDate()) ?>">
+                    </time>
 
-                    <p>
-                        <?php if ($patient !== null): ?>
-                            Pacient: <?= e($patient->getFirstName() . ' ' . $patient->getLastName()) ?> <br>
-                            Typ: <?= e($appointment->getReason() ?? '') ?>
-                        <?php else: ?>
-                            Termín je voľný
-                        <?php endif; ?>
-                    </p>
+                    <?php if ($patient !== null): ?>
+                        <span class="appointment_patient">
+                            <?= e($patient->getFirstName() . ' ' . $patient->getLastName()) ?>
+                        </span>
+
+                        <span class="appointment_reason">
+                            <?= e($appointment->getReason() ?? '') ?>
+                        </span>
+                    <?php endif; ?>
+                    <a class="appointment_edit"
+                       href="<?= $link->url('appointment.edit', ['id' => $appointment->getId()]) ?>">
+                        Upraviť
+                    </a>
+                    <form class="appointment_delete" method="post"
+                          action="<?= $link->url('appointment.delete') ?>">
+                        <input type="hidden" name="id" value="<?= e($appointment->getId()) ?>">
+                    </form>
                 </article>
             <?php endforeach; ?>
-        <?php endif; ?>
+        </div>
     </div>
 </main>

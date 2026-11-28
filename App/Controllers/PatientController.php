@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Models\Announcement;
+
 use App\Models\Patient;
 use Framework\Core\BaseController;
 use Framework\Http\HttpException;
