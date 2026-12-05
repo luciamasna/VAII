@@ -13,6 +13,11 @@ use App\Models\Patient;
 
 class AppointmentController extends BaseController
 {
+    public function authorize(Request $request, string $action): bool
+    {
+        return $this->user->isLoggedIn()
+            && $this->user->getRole() === 'assistant';
+    }
     public function index(Request $request): Response
     {
         try {
@@ -36,6 +41,10 @@ class AppointmentController extends BaseController
     }
 
     public function save(Request $request): Response {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
         $appointment = (int)$request->value('id') > 0
             ? $this->findAppointment($request)
             : new Appointment();
@@ -83,6 +92,10 @@ class AppointmentController extends BaseController
 
     public function delete(Request $request): Response
     {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
         //najde pacienta v databaze podla id z requestu
         $appointment = $this->findAppointment($request);
         //vymaze pacienta z databazy

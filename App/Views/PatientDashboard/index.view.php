@@ -2,14 +2,27 @@
 /**
  * @var \Framework\Support\LinkGenerator $link
  */
+/** @var \App\Models\Patient $patient */
+/** @var \App\Models\Appointment[] $appointments */
 ?>
 <!-- profil prihlaseneho uzivatela-->
 <!-----------Hlavna cast stranky - Kalendar---------->
 <main class = "page_main">
-        <div class = "patientDashboard_main">
-            <h1>Rezervácia termínov</h1>
-            <?php require __DIR__ . '/../Components/calendar.view.php'; ?>
+    <div class="patientDashboard_main">
+        <h1>Rezervácia termínov</h1>
+
+        <?php require __DIR__ . '/../Components/calendar.view.php'; ?>
+
+        <div hidden>
+            <?php foreach ($appointments as $appointment): ?>
+                <article class="appointment">
+                    <time class="appointment_date"
+                          datetime="<?= e($appointment->getAppointmentDate()) ?>">
+                    </time>
+                </article>
+            <?php endforeach; ?>
         </div>
+    </div>
 
         <!--Bocny panel stranky-->
         <aside>
@@ -20,13 +33,19 @@
                 <!-- Pouzitie definition list na zobrazenie udajov kde dt je názov a dd je hodnota -->
                 <dl>
                     <dt>Meno:</dt>
-                    <dd>menoUzivatela</dd>
+                    <dd><?= e($patient->getFirstName()) ?></dd>
+
                     <dt>Priezvisko:</dt>
-                    <dd>priezviskoUzivatela</dd>
-                    <dt>Tel. c:</dt>
-                    <dd>+421 900 000 000</dd>
+                    <dd><?= e($patient->getLastName()) ?></dd>
+
+                    <dt>Tel. č.:</dt>
+                    <dd><?= e($patient->getPhone()) ?></dd>
+
+                    <dt>E-mail:</dt>
+                    <dd><?= e($patient->getEmail()) ?></dd>
+
                     <dt>Adresa:</dt>
-                    <dd>adresaUzivatela</dd>
+                    <dd><?= e($patient->getAddress()) ?></dd>
                 </dl>
                 <button>Upraviť údaje</button>
             </div>

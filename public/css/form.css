@@ -18,3 +18,8 @@
     display: flex;
     gap: 10px;
 }
+
+.errors {
+    color: darkred;
+    margin-bottom: 15px;
+}

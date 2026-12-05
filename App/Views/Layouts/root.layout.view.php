@@ -43,6 +43,7 @@
         <!--navigacia ktora bude na mobile otvorena hamburgerom ale na pc v hlavicke-->
         <nav>
             <ul>
+                <!--toto vidia vsetci uzivatelia-->
                 <li><a href="<?= $link->url('home.index') ?>">Úvod</a></li>
                 <li>Služby</li>
                 <li>O nás</li>
@@ -50,17 +51,35 @@
                 <li>Cenník</li>
                 <li>Kariéra</li>
                 <li>Kontakt</li>
-                <li><a href="<?= $link->url('patientDashboard.index') ?>">Môj účet</a></li>
-                <li><a href="<?= $link->url('patient.index') ?>">Pacienti</a></li>
-                <li><a href="<?= $link->url('appointment.index') ?>">Termíny</a></li>
+                <!--toto sa zobrazi iba prihlasenym uzivatelom-->
+                <?php if ($user->isLoggedIn()): ?>
+
+                    <?php if ($user->getRole() === 'patient'): ?>
+                        <li><a href="<?= $link->url('patientDashboard.index') ?>">Môj účet</a></li>
+
+                    <?php elseif ($user->getRole() === 'assistant'): ?>
+                        <li><a href="<?= $link->url('patient.index') ?>">Pacienti</a></li>
+                        <li><a href="<?= $link->url('appointment.index') ?>">Termíny</a></li>
+                    <?php endif; ?>
+
+                <?php endif; ?>
             </ul>
         </nav>
 
-        <!--tlacidlo na prihlasenie sa-->
-        <button type="button" class="login" aria-label="Prihlásiť sa">
-            <i class="fa-regular fa-user" aria-hidden="true"></i>
-            <span>Prihlásiť sa</span>
-        </button>
+        <!-- Prihlasenie a odhlasenie pouzivatela -->
+        <?php if ($user->isLoggedIn()): ?>
+            <form method="post" action="<?= $link->url('auth.logout') ?>">
+                <button type="submit" class="login" aria-label="Odhlásiť sa">
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                    <span>Odhlásiť sa</span>
+                </button>
+            </form>
+        <?php else: ?>
+            <a href="<?= $link->url('auth.login') ?>" class="login" aria-label="Prihlásiť sa">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Prihlásiť sa</span>
+            </a>
+        <?php endif; ?>
 
         <!--tlacidlo na otvorenie bocneho panelu-->
         <button type="button" class="sidebar_button" aria-label="Otvoriť bočný panel">

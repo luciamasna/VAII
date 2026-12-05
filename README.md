@@ -215,3 +215,19 @@ Rozširujúce funkcie predstavujú doplnkové možnosti aplikácie, ktoré môž
 - Export zoznamu rezervovaných termínov.
 
 - Rozšírené vyhľadávanie a filtrovanie pacientov podľa viacerých kritérií.
+
+# Prihlasovacie udaje pre testvanie aplikacie #
+##Zubná asistentka (administrátor ambulancie)##
+- Email: asistentka@ambulancia.sk
+- Heslo: Asistentka123456
+
+## Pacienti ##
+Pacient 1:
+- Email: martin@example.com
+- Heslo: MartinTest123456
+Pacient 2:
+- Email: lucia@example.com
+- Heslo: LuciaTest123456
+Pacient 3:
+- Email: peter@example.com
+- Heslo: PeterTest123456

@@ -19,17 +19,9 @@ use App\Models\Announcement;
  */
 class HomeController extends BaseController
 {
-    /**
-     * Authorizes controller actions based on the specified action name.
-     *
-     * In this implementation, all actions are authorized unconditionally.
-     *
-     * @param string $action The action name to authorize.
-     * @return bool Returns true, allowing all actions.
-     */
     public function authorize(Request $request, string $action): bool
     {
-        return true;
+        return $action === 'index';
     }
 
     /**

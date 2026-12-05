@@ -21,6 +21,23 @@ class Patient extends Model
     protected string $phone = '';
     protected string $email = '';
     protected string $address = '';
+    protected ?int $user_id = null;
+
+    /**
+     * @return int
+     */
+    public function getUserId(): int
+    {
+        return $this->user_id;
+    }
+
+    /**
+     * @param int $user_id
+     */
+    public function setUserId(int $user_id): void
+    {
+        $this->user_id = $user_id;
+    }
 
     public function getId(): ?int
     {
@@ -75,6 +92,14 @@ class Patient extends Model
     public function setAddress(string $address): void
     {
         $this->address = $address;
+    }
+    public function getUser(): ?User
+    {
+        if ($this->user_id === null) {
+            return null;
+        }
+
+        return User::getOne($this->user_id);
     }
 
 }

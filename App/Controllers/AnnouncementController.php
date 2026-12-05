@@ -10,6 +10,12 @@ use App\Models\Announcement;
 
 class AnnouncementController extends BaseController
 {
+    public function authorize(Request $request, string $action): bool
+    {
+        return $action === 'index'
+            || ($this->user->isLoggedIn()
+                && $this->user->getRole() === 'assistant');
+    }
     public function index(Request $request): Response
     {
         try {
@@ -63,6 +69,10 @@ class AnnouncementController extends BaseController
     }
 
     public function save(Request $request): Response {
+
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
         //ziska id oznamu z requestu, prevedie ho na int
         //ak je id oznamu vacsie ako 0, tak sa pokusi najst oznam v databaze, inak vytvori novy oznam
         $announcement = (int)$request->value('id') > 0 ? $this->findAnnouncement($request) : new Announcement();
@@ -101,6 +111,9 @@ class AnnouncementController extends BaseController
 
     public function delete(Request $request): Response
     {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
         //najde oznam v databaze podla id z requestu
         $announcement = $this->findAnnouncement($request);
         //vymaze oznam z databazy

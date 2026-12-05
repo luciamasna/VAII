@@ -9,9 +9,17 @@ use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 use App\Models\Appointment;
+use Framework\DB\Connection;
 
 class PatientController extends BaseController
 {
+
+    public function authorize(Request $request, string $action): bool
+    {
+        return $this->user->isLoggedIn()
+            && $this->user->getRole() === 'assistant';
+    }
+
     public function index(Request $request): Response
     {
         try {
@@ -49,6 +57,11 @@ class PatientController extends BaseController
     }
 
     public function save(Request $request): Response {
+
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
         //ziska id pacienta z requestu, prevedie ho na int
         //ak je id pacienta vacsie ako 0, tak sa pokusi najst pacienta v databaze, inak vytvori noveho pacienta
         $patient = (int)$request->value('id') > 0 ? $this->findPatient($request) : new Patient();
@@ -83,22 +96,47 @@ class PatientController extends BaseController
 
     public function delete(Request $request): Response
     {
-        $patient = $this->findPatient($request);
-
-        // Načíta všetky termíny
-        $appointments = Appointment::getAll();
-
-        // Uvoľní termíny patriace vymazávanému pacientovi
-        foreach ($appointments as $appointment) {
-            if ($appointment->getPatientId() === $patient->getId()) {
-                $appointment->setPatientId(null);
-                $appointment->setReason(null);
-                $appointment->save();
-            }
+        if (!$request->isPost()) {
+            throw new HttpException(405);
         }
 
-        // Vymaže pacienta až po uvoľnení jeho termínov
-        $patient->delete();
+        $patient = $this->findPatient($request);
+        $user = $patient->getUser();
+
+        $connection = Connection::getInstance();
+
+        try {
+            $connection->beginTransaction();
+
+            // Načíta všetky termíny
+            $appointments = Appointment::getAll();
+
+            // Uvoľní termíny patriace vymazávanému pacientovi
+            foreach ($appointments as $appointment) {
+                if ($appointment->getPatientId() === $patient->getId()) {
+                    $appointment->setPatientId(null);
+                    $appointment->setReason(null);
+                    $appointment->save();
+                }
+            }
+
+            // Vymaže pacienta
+            $patient->delete();
+
+            // Ak má pacient používateľský účet, vymaže aj ten
+            if ($user !== null) {
+                $user->delete();
+            }
+
+            $connection->commit();
+
+        } catch (\Exception $e) {
+            if ($connection->inTransaction()) {
+                $connection->rollBack();
+            }
+
+            throw new HttpException(500, 'Pacienta sa nepodarilo vymazať.');
+        }
 
         return $this->redirect($this->url('patient.manage'));
     }

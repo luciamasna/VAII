@@ -137,21 +137,28 @@ class AppointmentCalendar {
 
             this.detailElement.append(patient, reason);
         }
-        const editButton = document.createElement('a');
-        editButton.href = appointment.edit_url;
-        editButton.textContent = 'Upraviť';
-        editButton.classList.add('manage_button');
 
-        const deleteButton = document.createElement('button');
-        deleteButton.type = 'button';
-        deleteButton.textContent = 'Vymazať';
-        deleteButton.classList.add('manage_button');
+        if (appointment.edit_url !== null) {
+            const editButton = document.createElement('a');
+            editButton.href = appointment.edit_url;
+            editButton.textContent = 'Upraviť';
+            editButton.classList.add('manage_button');
 
-        deleteButton.addEventListener('click', () => {
-            appointment.delete_form.requestSubmit();
-        });
+            this.detailElement.append(editButton);
+        }
 
-        this.detailElement.append(editButton, deleteButton);
+        if (appointment.delete_form !== null) {
+            const deleteButton = document.createElement('button');
+            deleteButton.type = 'button';
+            deleteButton.textContent = 'Vymazať';
+            deleteButton.classList.add('manage_button');
+
+            deleteButton.addEventListener('click', () => {
+                appointment.delete_form.requestSubmit();
+            });
+
+            this.detailElement.append(deleteButton);
+        }
     }
     highlightDay(date) {
         const days = this.calendarElement.querySelectorAll('.fc-daygrid-day');
@@ -189,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 appointment_date: date.dateTime,
                 patient_name: patient !== null ? patient.textContent.trim() : null,
                 reason: reason !== null ? reason.textContent.trim() : null,
-                edit_url: editLink.href,
+                edit_url: editLink !== null ? editLink.href : null,
                 delete_form: deleteForm
             };
         });
