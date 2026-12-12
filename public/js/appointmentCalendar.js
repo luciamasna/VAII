@@ -11,10 +11,10 @@ class AppointmentCalendar {
 
     }
 
-    //metoda na inicializaciu kalendara
+    //metoda na vytvorenie a vykreslenie kalendara
     init() {
         //vytvorenie novej instancie FullCalendar a nastavenie počiatočného zobrazenia a udalostí
-        this.calendar = new FullCalendar.Calendar(this.calendarElement, {
+        this.calendar = new FullCalendar.Calendar(this.calendarElement,{
             initialView: 'dayGridMonth', //nastavenie počiatočného zobrazenia na mesiac
             locale: 'sk', //nastavenie jazyka na slovenčinu
             firstDay: 1, // pondelok bude prvym dnom v tyzdni
@@ -24,19 +24,21 @@ class AppointmentCalendar {
                 right: 'next'
             },
             height: 'auto',
-            //events su vo fullcalendar polozky ktore sa maju zobrazit v bloku dna
-            events: this.createDayMarkers(),
+            events: this.createDayMarkers(),//events su vo fullcalendar polozky ktore sa maju zobrazit v bloku dna
             //dataClick je event listener v kniznici , ktory sa spusti po kliknuti na den v kalendari
             dateClick: (clickedDay) => {
                 //po kliknuti na den sa spusti metoda showAppointments, ktora zobrazi volne terminy v dany den
                 this.showAppointments(clickedDay.dateStr);
             },
             //eventClick je event listener v kniznici , ktory sa spusti po kliknuti na udalost(to co je v nutri dna) v kalendari
-            eventClick: (info) => this.showAppointments(info.event.startStr)
+            eventClick: (info) => {this.showAppointments(info.event.startStr)}
         });
 
         this.calendar.render();//vykreslenie kalendara do HTML elementu
     }
+
+
+    //metoda na oznacenie dni s volnymi terminamiv kalendari
     createDayMarkers() {
         const events = [];
         //prejde vsetky terminy a ak je termin volny tak do events sa prida event s nazvom "Voľné termíny" a farbou "green"
@@ -61,8 +63,9 @@ class AppointmentCalendar {
     }
 
 
+    //metoda na zobrazenie casov terminov v dany den
     showAppointments(date) {
-        this.highlightDay(date);
+        this.highlightDay(date);//zvyrazni vybrany den v kalendari
         //filtruje vsetky terminy a vyberie len tie, ktore sa zhoduju s danym datumom
         const dayAppointments = this.appointments.filter((appointment) =>
             appointment.appointment_date.substring(0, 10) === date
@@ -76,6 +79,7 @@ class AppointmentCalendar {
         heading.textContent = 'Termíny – ' + date.split('-').reverse().join('.');
         this.timesElement.append(heading);
 
+        //ak v dany den nie su ziadne terminy, tak sa zobrazi sprava a metoda sa ukonci
         if (dayAppointments.length === 0) {
             const message = document.createElement('p');
             message.textContent = 'Na tento deň nie sú vytvorené žiadne termíny.';
@@ -87,9 +91,9 @@ class AppointmentCalendar {
         dayAppointments.forEach((appointment) => {
             const button = document.createElement('button');
             button.type = 'button';
-            button.textContent = appointment.appointment_date.substring(11, 16);
+            button.textContent = appointment.appointment_date.substring(11, 16);//chcem cas
 
-            button.classList.add('appointment_time');
+            button.classList.add('appointment_time');//pridam danemu elementu triedu
 
             if (appointment.patient_name === null) {
                 button.classList.add('appointment_free');
@@ -106,7 +110,9 @@ class AppointmentCalendar {
         });
     }
 
+    //metoda na zobrazenie detailov vybraneho terminu
     showAppointmentDetail(appointment) {
+        //vycistenie obsahu elementu pre detaily pred zobrazenim novych detailov
         this.detailElement.textContent = '';
 
         const heading = document.createElement('h2');
@@ -160,38 +166,46 @@ class AppointmentCalendar {
             this.detailElement.append(deleteButton);
         }
     }
+
+    //metoda na oznacenie vybraneho dna v kalendari
     highlightDay(date) {
         const days = this.calendarElement.querySelectorAll('.fc-daygrid-day');
 
         days.forEach((day) => {
+            //odstrani triedu selected_day zo vsetkych dni, aby sa zrusilo oznacenie predosleho dna
             day.classList.remove('selected_day');
 
+            //ak sa datum dna zhoduje s vybranym datumom, tak sa dnu prida trieda selected_day, ktora oznaci dany den
             if (day.getAttribute('data-date') === date) {
                 day.classList.add('selected_day');
             }
         });
     }
-
 }
+
+
 
 //pridanie event listenera, ktory spusti inicializaciu kalendara po nacitani DOM
 document.addEventListener('DOMContentLoaded', () => {
 
+    //najdenie HTML elementov, do ktorych sa kalendar, casy a detaily vykreslia
     const calendarElement = document.querySelector('#appointment-calendar');
     const timesElement = document.querySelector('#appointment-times');
     const detailElement = document.querySelector('#appointment-detail');
+
     //kontrola, ci sa nasiel element s id appointment-calendar, ak nie, metoda sa ukonci
     if (calendarElement === null || timesElement === null || detailElement === null) {
         return;
     }
     const appointments = Array.from(document.querySelectorAll('.appointment'))
         .map((appointment) => {
+            //spracuje html elementy do danych premennych
             const date = appointment.querySelector('.appointment_date');
             const patient = appointment.querySelector('.appointment_patient');
             const reason = appointment.querySelector('.appointment_reason');
             const editLink = appointment.querySelector('.appointment_edit');
             const deleteForm = appointment.querySelector('.appointment_delete');
-
+            //vrati objekt s datami o termine
             return {
                 appointment_date: date.dateTime,
                 patient_name: patient !== null ? patient.textContent.trim() : null,

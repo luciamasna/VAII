@@ -16,6 +16,7 @@
 
         <?php require __DIR__ . '/../Components/calendar.view.php'; ?>
 
+        <!-- Skryty zoznam termínov, ktorý sa používa na zobrazenie dátumov v kalendári pomocou JavaScriptu -->
         <div hidden>
             <?php foreach ($appointments as $appointment): ?>
                 <?php $patient = $appointment->getPatient(); ?>

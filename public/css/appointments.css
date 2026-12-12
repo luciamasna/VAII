@@ -1,7 +1,9 @@
+/*-------------------- Kalendar - VYGENEROVANE CHATGPT--------------------*/
 
-/* Odstranenie mriezky kalendara */
+/* Odstranenie mriezky a pozadia aktualneho dna */
 #appointment-calendar {
     --fc-border-color: transparent;
+    --fc-today-bg-color: transparent;
 }
 
 /* Vzhlad jednotlivych dni kalendara */
@@ -11,6 +13,7 @@
     margin: 4px;
     min-height: 70px;
 }
+
 /* Zarovnanie cisla dna na stred */
 #appointment-calendar .fc-daygrid-day-top {
     justify-content: center;
@@ -23,6 +26,7 @@
     padding: 10px 0 0;
     color: var(--color-text);
 }
+
 /* Pozadie dna s volnymi terminmi */
 #appointment-calendar .fc-daygrid-day-frame:has(.fc-event) {
     background-color: var(--color-card);
@@ -33,13 +37,20 @@
     background-color: transparent !important;
     border: none;
 }
+
+/* Zarovnanie textu Volne na stred */
+#appointment-calendar .fc-event-title-container {
+    text-align: center;
+    width: 100%;
+}
+
 /* Vzhlad textu oznacujuceho volne terminy */
 #appointment-calendar .fc-event-title {
-    text-align: center;
     color: var(--color-primary-card);
     font-size: 14px;
     font-weight: normal;
 }
+
 /* Pozadie vybraneho dna */
 #appointment-calendar .selected_day .fc-daygrid-day-frame {
     background-color: var(--color-primary-card);
@@ -50,6 +61,7 @@
 #appointment-calendar .selected_day .fc-event-title {
     color: var(--color-white);
 }
+
 /* Vzhlad navigacnych tlacidiel kalendara */
 #appointment-calendar .fc-button-primary {
     background-color: transparent;
@@ -58,7 +70,7 @@
     border-radius: 8px;
 }
 
-/* Vzhlad tlacidiel pri prejdeni mysou */
+/* Vzhlad navigacnych tlacidiel pri prejdeni mysou */
 #appointment-calendar .fc-button-primary:hover {
     background-color: var(--color-primary-card);
     color: var(--color-white);
@@ -69,19 +81,18 @@
     font-size: 24px;
 }
 
-#appointment-calendar {
-    --fc-border-color: transparent;
-    --fc-today-bg-color: transparent;
-}
-/* Zarovnanie textu Volne na stred */
-#appointment-calendar .fc-event-title-container {
-    text-align: center;
-    width: 100%;
+
+/*-------------------- Spravovanie terminov --------------------*/
+
+/* Rozlozenie nadpisu a tlacidla Pridat termin */
+.appointments_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
 }
 
-/*--------------------spravovanie oznamov--------------------*/
-
-/*vzhlad tlacidiel na spravovanie*/
+/* Vzhlad tlacidiel na spravovanie terminov */
 .manage_button {
     display: inline-flex;
     align-items: center;
@@ -98,22 +109,7 @@
     box-sizing: border-box;
 }
 
-/* Nadpis jedneho oznamu a tlacidla Upravit, Vymazat - rozlozenie */
-.appointment_header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 15px;
-}
-.appointments_header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-
-
+/* Vzhlad tlacidiel s casmi terminov */
 .appointment_time {
     padding: 15px 30px;
     margin: 5px;
@@ -126,23 +122,22 @@
     cursor: pointer;
 }
 
+/* Pozadie volneho terminu */
 .appointment_free {
     background-color: var(--color-primary-card);
 }
 
+/* Pozadie obsadeneho terminu */
 .appointment_occupied {
     background-color: var(--color-grey);
 }
 
 
-/* Prisposobenie tlacidiel pre mensie obrazovky - zalomenie*/
-@media (max-width: 600px) {
-    .appointments_header,
-    .appointment_header {
-        flex-wrap: wrap;
-    }
+/*-------------------- Responzivny dizajn --------------------*/
 
-    .appointment_actions {
+/* Prisposobenie hlavicky pre mensie obrazovky */
+@media (max-width: 600px) {
+    .appointments_header {
         flex-wrap: wrap;
     }
 }

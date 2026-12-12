@@ -49,9 +49,6 @@
     flex-shrink: 0;
 }
 
-
-
-
 /* Prisposobenie tlacidiel pre mensie obrazovky - zalomenie*/
 @media (max-width: 600px) {
     .patients_header,

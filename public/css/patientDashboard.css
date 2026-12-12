@@ -1,55 +1,12 @@
+/*-------- Nastavenia hlavnej casti stranky --------*/
 
-
-
-/*--------nastavenia hlavnej casti stranky --------*/
-
-/*nastavenie hlavneho nadpisu*/
+/* Nastavenie hlavneho nadpisu */
 .page_main h1 {
     font-size: 36px;
     line-height: 1.2;
 }
 
-/*nastavenie kalendara*/
-
+/* Umoznenie zmensovania hlavnej casti stranky */
 .patientDashboard_main {
     min-width: 0;
-}
-.calendar th,
-.calendar td {
-    border: none;
-}
-.calendar {
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: separate;
-    border-spacing: 5px;/*nastavenie medzery medzi bunkami*/
-}
-
-
-
-.calendar td {
-    height: 55px;/*nastavenie vysky buniek*/
-    padding: 8px 4px;/*nastavenie vnutorneho okraja buniek*/
-    text-align: center;/*nastavenie zarovnania textu v bunkach na stred*/
-    vertical-align: middle;/*nastavenie zarovnania textu v bunkach na stred (zvislo)*/
-    border-radius: 6px;/*nastavenie zaoblenia hran buniek*/
-    background-color: var(--color-grey);
-    color: #657575;
-}
-.full_day_name {
-    display : none;
-}
-
-
-/*-------------------------------------zobrazenie pre vacsie obrazovky-------------------------------------*/
-@media (min-width: 1024px) {
-    /*nastavenia kalendara*/
-    .short_day_name {
-        display: none;
-    }
-    .full_day_name {
-        display: inline;
-    }
-
-
 }
