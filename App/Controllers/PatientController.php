@@ -61,13 +61,78 @@ class PatientController extends BaseController
         if (!$request->isPost()) {
             throw new HttpException(405);
         }
+        $firstName = $request->value('first_name');
+        $lastName = $request->value('last_name');
+        $phone = $request->value('phone');
+        $email = $request->value('email');
+        $address = $request->value('address');
+
+        $errors = [];
+
+        // Kontrola mena
+        if (!is_string($firstName) || trim($firstName) === '') {
+            $errors[] = 'Zadajte meno pacienta.';
+        } elseif (mb_strlen(trim($firstName)) > 20) {
+            $errors[] = 'Meno môže obsahovať maximálne 20 znakov.';
+        }
+
+        // Kontrola priezviska
+        if (!is_string($lastName) || trim($lastName) === '') {
+            $errors[] = 'Zadajte priezvisko pacienta.';
+        } elseif (mb_strlen(trim($lastName)) > 20) {
+            $errors[] = 'Priezvisko môže obsahovať maximálne 20 znakov.';
+        }
+
+        // Kontrola telefonneho cisla
+        if (!is_string($phone) || trim($phone) === '') {
+            $errors[] = 'Zadajte telefónne číslo.';
+        } elseif (mb_strlen(trim($phone)) > 13) {
+            $errors[] = 'Telefónne číslo môže obsahovať maximálne 13 znakov.';
+        } elseif (!preg_match('/^(0|\+421)[0-9]{9}$/D', trim($phone))) {
+            $errors[] = 'Zadajte telefónne číslo v správnom formáte.';
+        }
+
+        // Kontrola emailovej adresy
+        if (!is_string($email) || trim($email) === '') {
+            $errors[] = 'Zadajte e-mailovú adresu.';
+        } elseif (mb_strlen(trim($email)) > 100) {
+            $errors[] = 'E-mail môže obsahovať maximálne 100 znakov.';
+        } elseif (!filter_var(trim($email), FILTER_VALIDATE_EMAIL)) {
+            $errors[] = 'Zadajte platnú e-mailovú adresu.';
+        }
+
+        // Kontrola adresy
+        if (!is_string($address) || trim($address) === '') {
+            $errors[] = 'Zadajte adresu pacienta.';
+        } elseif (mb_strlen(trim($address)) > 255) {
+            $errors[] = 'Adresa môže obsahovať maximálne 255 znakov.';
+        }
 
         //ziska id pacienta z requestu, prevedie ho na int
         //ak je id pacienta vacsie ako 0, tak sa pokusi najst pacienta v databaze, inak vytvori noveho pacienta
         $patient = (int)$request->value('id') > 0 ? $this->findPatient($request) : new Patient();
 
+        // Spracovanie validacnych chyb
+        if (!empty($errors)) {
+            $patient->setFirstName(is_string($firstName) ? $firstName : '');
+            $patient->setLastName(is_string($lastName) ? $lastName : '');
+            $patient->setPhone(is_string($phone) ? $phone : '');
+            $patient->setEmail(is_string($email) ? $email : '');
+            $patient->setAddress(is_string($address) ? $address : '');
+
+            return $this->html([
+                'patient' => $patient,
+                'errors' => $errors
+            ], $patient->getId() === null ? 'add' : 'edit');
+        }
+
         //nastavi hodnoty pacienta z requestu a ulozi ho do databazy
-        $patient->setFromRequest($request);
+        // Nastavenie validovanych udajov pacienta
+        $patient->setFirstName(trim($firstName));
+        $patient->setLastName(trim($lastName));
+        $patient->setPhone(trim($phone));
+        $patient->setEmail(trim($email));
+        $patient->setAddress(trim($address));
 
         $patient->save();
 

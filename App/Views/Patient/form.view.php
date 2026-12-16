@@ -5,6 +5,16 @@
 
 ?>
 
+
+<!-- Zobrazenie chyb formulara pacientov -->
+<?php if (!empty($errors)): ?>
+    <div class="errors">
+        <?php foreach ($errors as $error): ?>
+            <p><?= e($error) ?></p>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
+
 <!-- method urcuje spôsob odosielania dát, a action urcuje URL, na ktorú sa form odosle -->
 <form method="post" action="<?= $link->url('patient.save') ?>">
 
@@ -24,6 +34,7 @@
                name="first_name"
                id="first_name"
                value="<?= e($patient->getFirstName() ?? '') ?>"
+               maxlength="20"
                required>
     </div>
 
@@ -33,6 +44,7 @@
                name="last_name"
                id="last_name"
                value="<?= e($patient->getLastName() ?? '') ?>"
+               maxlength="20"
                required>
     </div>
 
@@ -42,6 +54,7 @@
                name="phone"
                id="phone"
                value="<?= e($patient->getPhone() ?? '') ?>"
+               maxlength="13"
                required>
     </div>
 
@@ -51,6 +64,7 @@
                name="email"
                id="email"
                value="<?= e($patient->getEmail() ?? '') ?>"
+               maxlength="100"
                required>
     </div>
 
@@ -60,6 +74,7 @@
                name="address"
                id="address"
                value="<?= e($patient->getAddress() ?? '') ?>"
+               maxlength="255"
                required>
     </div>
 

@@ -7,7 +7,6 @@ use Framework\Core\Model;
 
 class Announcement extends Model {
     /*definuje, ktore atributy mozu byt hromadne nastavene pri vytvarani alebo aktualizacii modelu*/
-    protected static ?array $fillable = ['title', 'text'];
     protected ?int $id = null;
     protected string $title = '';
     protected string $text = '';

@@ -73,12 +73,43 @@ class AnnouncementController extends BaseController
         if (!$request->isPost()) {
             throw new HttpException(405);
         }
+
+        $title = $request->value('title');
+        $text = $request->value('text');
+        $errors = [];
+
+        // Kontrola nadpisu oznamu
+        if (!is_string($title) || trim($title) === '') {
+            $errors[] = 'Zadajte nadpis oznamu.';
+        } elseif (mb_strlen(trim($title)) > 30) {
+            $errors[] = 'Nadpis môže obsahovať maximálne 30 znakov.';
+        }
+
+        // Kontrola textu oznamu
+        if (!is_string($text) || trim($text) === '') {
+            $errors[] = 'Zadajte text oznamu.';
+        } elseif (mb_strlen(trim($text)) > 5000) {
+            $errors[] = 'Text oznamu môže obsahovať maximálne 5000 znakov.';
+        }
+
         //ziska id oznamu z requestu, prevedie ho na int
         //ak je id oznamu vacsie ako 0, tak sa pokusi najst oznam v databaze, inak vytvori novy oznam
         $announcement = (int)$request->value('id') > 0 ? $this->findAnnouncement($request) : new Announcement();
 
-        //nastavi hodnoty oznamu z requestu a ulozi ho do databazy
-        $announcement->setFromRequest($request);
+        // Ak formular obsahuje chyby, znovu ho zobrazime
+        if (!empty($errors)) {
+
+            $announcement->setTitle(is_string($title) ? $title : '');
+            $announcement->setText(is_string($text) ? $text : '');
+
+            return $this->html([
+                'announcement' => $announcement,
+                'errors' => $errors
+            ], $announcement->getId() === null ? 'add' : 'edit');//urcim ktory view sa ma zobrazit
+        }
+        // Nastavenie skontrolovanych hodnot oznamu
+        $announcement->setTitle(trim($title));
+        $announcement->setText(trim($text));
 
         //ak je id oznamu null, teda vytvara novy oznam, tak sa nastavi datum zverejnenia na aktualny datum a cas
         if ($announcement->getId() === null) {

@@ -2,8 +2,19 @@
 
 /** @var \App\Models\Announcement $announcement */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var string[] $errors */
 
 ?>
+
+
+<!-- Zobrazenie chyb formulara oznamu -->
+<?php if (!empty($errors)): ?>
+    <div class="errors">
+        <?php foreach ($errors as $error): ?>
+            <p><?= e($error) ?></p>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
 
 <!-- method urcuje spôsob odosielania dát, a action urcuje URL, na ktorú sa form odosle -->
 <form method="post" action="<?= $link->url('announcement.save') ?>">
@@ -24,7 +35,8 @@
                name="title"
                id="title"
                value="<?= e($announcement->getTitle() ?? '') ?>"
-               required>
+               required
+               maxlength="30">
     </div>
 
     <div class="form_group">
@@ -34,7 +46,8 @@
         <textarea name="text"
                   id="text"
                   rows="6"
-                  required><?= e($announcement->getText() ?? '') ?></textarea>
+                  required
+                  maxlength="5000"><?= e($announcement->getText() ?? '') ?></textarea>
     </div>
 
     <!-- div pre tlacidla ulozit a zrusit -->
