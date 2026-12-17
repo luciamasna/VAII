@@ -32,84 +32,101 @@ class RegistrationController extends BaseController
         }
 
         //yiskanie udajov z registracie
-        $firstName = trim((string)$request->value('first_name'));
-        $lastName = trim((string)$request->value('last_name'));
-        $phone = trim((string)$request->value('phone'));
-        $email = trim((string)$request->value('email'));
-        $address = trim((string)$request->value('address'));
-        $password = (string)$request->value('password');
-        $passwordConfirm = (string)$request->value('password_confirm');
-
+        $firstName = $request->value('first_name');
+        $lastName = $request->value('last_name');
+        $phone = $request->value('phone');
+        $email = $request->value('email');
+        $address = $request->value('address');
+        $password = $request->value('password');
+        $passwordConfirm = $request->value('password_confirm');
 
         //kontrola povinnych udajov, lebo na strane klienta to nestaci
         $errors = [];
 
-        if ($firstName === '') {
+        // Kontrola mena
+        if (!is_string($firstName) || trim($firstName) === '') {
             $errors[] = 'Zadajte meno.';
-        } elseif (mb_strlen($firstName) > 20) {
+        } elseif (mb_strlen(trim($firstName)) > 20) {
             $errors[] = 'Meno môže obsahovať najviac 20 znakov.';
         }
 
-        if ($lastName === '') {
+        // Kontrola priezviska
+        if (!is_string($lastName) || trim($lastName) === '') {
             $errors[] = 'Zadajte priezvisko.';
-        } elseif (mb_strlen($lastName) > 20) {
+        } elseif (mb_strlen(trim($lastName)) > 20) {
             $errors[] = 'Priezvisko môže obsahovať najviac 20 znakov.';
         }
 
-        if ($phone === '') {
+        // Kontrola telefonneho cisla
+        if (!is_string($phone) || trim($phone) === '') {
             $errors[] = 'Zadajte telefónne číslo.';
-        } elseif (mb_strlen($phone) > 13) {
+        } elseif (mb_strlen(trim($phone)) > 13) {
             $errors[] = 'Telefónne číslo môže obsahovať najviac 13 znakov.';
-        } elseif (!preg_match('/^(0|\+421)[0-9]{9}$/D', $phone)) { //kontrola ci je cislo vo formate 0xxxxxxxx alebo +421xxxxxxxx
-            //^ zaciatok reťazca, (0|\+421) buď 0 alebo +421, [0-9]{9} 9 číslic, $ koniec reťazca, D ukončenie reťazca
+        } elseif (!preg_match('/^(0|\+421)[0-9]{9}$/D', trim($phone))) {
             $errors[] = 'Zadajte platné telefónne číslo.';
         }
 
-        if ($email === '') {
+        // Kontrola emailu
+        if (!is_string($email) || trim($email) === '') {
             $errors[] = 'Zadajte e-mail.';
-        } elseif (mb_strlen($email) > 100) {
+        } elseif (mb_strlen(trim($email)) > 100) {
             $errors[] = 'E-mail môže obsahovať najviac 100 znakov.';
-        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) { //kontrola ci je email platny pomocou vstavanej funkcie filter_var
+        } elseif (!filter_var(trim($email), FILTER_VALIDATE_EMAIL)) {
             $errors[] = 'Zadajte platnú e-mailovú adresu.';
         } else {
-            $users = User::getAll('email = ?', [$email]); //kontrola ci uzivatel s tymto emailom uz existuje v DB
+            $users = User::getAll('email = ?', [trim($email)]);
 
             if (count($users) > 0) {
                 $errors[] = 'Tento e-mail je už zaregistrovaný.';
             }
         }
 
-        if ($address === '') {
+        // Kontrola adresy
+        if (!is_string($address) || trim($address) === '') {
             $errors[] = 'Zadajte adresu.';
-        } elseif (mb_strlen($address) > 255) {
+        } elseif (mb_strlen(trim($address)) > 255) {
             $errors[] = 'Adresa môže obsahovať najviac 255 znakov.';
         }
 
-        if ($password === '') {
+        // Kontrola hesla
+        if (!is_string($password) || $password === '') {
             $errors[] = 'Zadajte heslo.';
         } elseif (mb_strlen($password) < 10) {
             $errors[] = 'Heslo musí obsahovať aspoň 10 znakov.';
+        } elseif (!preg_match('/[A-Z]/', $password)) {
+            $errors[] = 'Heslo musí obsahovať aspoň jedno veľké písmeno.';
+        } elseif (!preg_match('/[0-9]/', $password)) {
+            $errors[] = 'Heslo musí obsahovať aspoň jednu číslicu.';
         }
 
-        if ($passwordConfirm === '') {
+// Kontrola potvrdenia hesla
+        if (!is_string($passwordConfirm) || $passwordConfirm === '') {
             $errors[] = 'Zopakujte heslo.';
         } elseif ($password !== $passwordConfirm) {
             $errors[] = 'Zadané heslá sa nezhodujú.';
         }
 
 
-        if (count($errors) > 0) {
+        // Spracovanie validacnych chyb
+        if (!empty($errors)) {
             return $this->html([
                 'errors' => $errors,
                 'values' => [
-                    'first_name' => $firstName,
-                    'last_name' => $lastName,
-                    'phone' => $phone,
-                    'email' => $email,
-                    'address' => $address
+                    'first_name' => is_string($firstName) ? $firstName : '',
+                    'last_name' => is_string($lastName) ? $lastName : '',
+                    'phone' => is_string($phone) ? $phone : '',
+                    'email' => is_string($email) ? $email : '',
+                    'address' => is_string($address) ? $address : ''
                 ]
-            ], 'index'); //ak su chyby, tak sa zobrazi formular(zakl index.view) s chybami
+            ], 'index');
         }
+
+        // Odstranenie okrajovych medzier z validovanych udajov
+        $firstName = trim($firstName);
+        $lastName = trim($lastName);
+        $phone = trim($phone);
+        $email = trim($email);
+        $address = trim($address);
 
         //ak nie su chyby, tak sa vytvori novy uzivatel a ulozi sa do DB
         $user = new User();

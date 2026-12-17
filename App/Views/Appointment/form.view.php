@@ -3,9 +3,17 @@
 /** @var \App\Models\Appointment $appointment */
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \App\Models\Patient[] $patients */
+/** @var string[] $errors */
 
 ?>
-
+<!-- Zobrazenie chyb formulara terminu -->
+<?php if (!empty($errors)): ?>
+    <div class="errors">
+        <?php foreach ($errors as $error): ?>
+            <p><?= e($error) ?></p>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
 <!-- method urcuje spôsob odosielania dát, a action urcuje URL, na ktorú sa form odosle -->
 <form method="post" action="<?= $link->url('appointment.save') ?>">
 
@@ -52,7 +60,7 @@
                name="reason"
                id="reason"
                value="<?= e($appointment->getReason() ?? '') ?>"
-               >
+               maxlength="255">
     </div>
 
 

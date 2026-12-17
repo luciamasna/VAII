@@ -45,26 +45,74 @@ class AppointmentController extends BaseController
             throw new HttpException(405);
         }
 
+        $appointmentDate = $request->value('appointment_date');
+        $patientId = $request->value('patient_id');
+        $reason = $request->value('reason');
+
+        $errors = [];
+
+        // Kontrola datumu a casu terminu
+        if (!is_string($appointmentDate) || trim($appointmentDate) === '') {
+            $errors[] = 'Zadajte dátum a čas termínu.';
+        } else {
+            $date = \DateTime::createFromFormat('!Y-m-d\TH:i', $appointmentDate);
+
+            if ($date === false || $date->format('Y-m-d\TH:i') !== $appointmentDate) {
+                $errors[] = 'Zadajte platný dátum a čas termínu.';
+            }
+        }
+
+        // Kontrola priradeneho pacienta
+        if ($patientId === null || $patientId === '') {
+            $patientId = null;
+        } elseif (!is_string($patientId) || !ctype_digit($patientId) || (int)$patientId <= 0) {
+            $errors[] = 'Neplatný identifikátor pacienta.';
+            $patientId = null;
+        } else {
+            $patientId = (int)$patientId;
+
+            if (Patient::getOne($patientId) === null) {
+                $errors[] = 'Vybraný pacient neexistuje.';
+                $patientId = null;
+            }
+        }
+
+        // Kontrola dovodu navstevy
+        if ($reason !== null) {
+            if (!is_string($reason)) {
+                $errors[] = 'Neplatný dôvod návštevy.';
+                $reason = null;
+            } else {
+                $reason = trim($reason);
+
+                if (mb_strlen($reason) > 255) {
+                    $errors[] = 'Dôvod návštevy môže obsahovať maximálne 255 znakov.';
+                }
+            }
+        }
+
+        // Ziskanie existujuceho alebo vytvorenie noveho terminu
         $appointment = (int)$request->value('id') > 0
             ? $this->findAppointment($request)
             : new Appointment();
 
-        $appointment->setFromRequest($request);
+        // Spracovanie validacnych chyb
+        if (!empty($errors)) {
+            $appointment->setAppointmentDate(is_string($appointmentDate) ? $appointmentDate : '');
+            $appointment->setPatientId($patientId);
+            $appointment->setReason($reason);
 
-        // Ak nebol vybraný pacient, termín zostane voľný
-        $patientId = $request->value('patient_id');
+            return $this->html([
+                'appointment' => $appointment,
+                'patients' => Patient::getAll(),
+                'errors' => $errors
+            ], $appointment->getId() === null ? 'add' : 'edit');
+        }
 
-        if ($patientId === null || $patientId === '') {
-            $appointment->setPatientId(null);
-        } else {
-            $appointment->setPatientId((int)$patientId);
-        }
-        if ($appointment->getPatientId() === null) {
-            $appointment->setReason(null);
-        } else {
-            $reason = trim((string)$request->value('reason'));
-            $appointment->setReason($reason !== '' ? $reason : null);
-        }
+        // Nastavenie validovanych udajov terminu
+        $appointment->setAppointmentDate($date->format('Y-m-d H:i:s'));
+        $appointment->setPatientId($patientId);
+        $appointment->setReason($patientId === null || $reason === '' ? null : $reason);
 
         $appointment->save();
 

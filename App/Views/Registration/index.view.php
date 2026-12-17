@@ -21,41 +21,55 @@
             <div class="form_group">
                 <label for="first_name">Meno</label>
                 <input type="text" name="first_name" id="first_name"
-                       value="<?= e($values['first_name'] ?? '') ?>" required>
+                       value="<?= e($values['first_name'] ?? '') ?>"
+                       required
+                       maxlength="20">
             </div>
 
             <div class="form_group">
                 <label for="last_name">Priezvisko</label>
                 <input type="text" name="last_name" id="last_name"
-                       value="<?= e($values['last_name'] ?? '') ?>" required>
+                       value="<?= e($values['last_name'] ?? '') ?>"
+                       required
+                       maxlength="20">
             </div>
 
             <div class="form_group">
                 <label for="phone">Telefón</label>
                 <input type="tel" name="phone" id="phone"
-                       value="<?= e($values['phone'] ?? '') ?>" required>
+                       value="<?= e($values['phone'] ?? '') ?>"
+                       required
+                       maxlength="13">
             </div>
 
             <div class="form_group">
                 <label for="email">E-mail</label>
                 <input type="email" name="email" id="email"
-                       value="<?= e($values['email'] ?? '') ?>" required>
+                       value="<?= e($values['email'] ?? '') ?>"
+                       required
+                       maxlength="100">
             </div>
 
             <div class="form_group">
                 <label for="address">Adresa</label>
                 <input type="text" name="address" id="address"
-                       value="<?= e($values['address'] ?? '') ?>" required>
+                       value="<?= e($values['address'] ?? '') ?>"
+                       required
+                       maxlength="255">
             </div>
 
             <div class="form_group">
                 <label for="password">Heslo</label>
-                <input type="password" name="password" id="password" required>
+                <input type="password" name="password" id="password"
+                       required
+                       minlength="10">
             </div>
 
             <div class="form_group">
                 <label for="password_confirm">Zopakovať heslo</label>
-                <input type="password" name="password_confirm" id="password_confirm" required>
+                <input type="password" name="password_confirm" id="password_confirm"
+                       required
+                       minlength="10">
             </div>
 
             <div class="form_actions">
