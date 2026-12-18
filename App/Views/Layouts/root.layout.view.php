@@ -25,6 +25,7 @@
     <!--prilozenie js kniznice pre kalendar-->
     <script src="<?= $link->asset('js/libraries/fullcalendar/index.global.min.js') ?>"></script>
     <script src="<?= $link->asset('js/appointmentCalendar.js') ?>"></script>
+    <script src="<?= $link->asset('js/patientSearch.js')?>"></script>
     <title>Zubná ambulancia</title>
 </head>
 <body>

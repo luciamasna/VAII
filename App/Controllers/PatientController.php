@@ -36,22 +36,6 @@ class PatientController extends BaseController
         }
     }
 
-    public function manage(Request $request): Response
-    {
-        try {
-            //pokusi sa nacitat vsetkych pacientov z DB
-            $patients = Patient::getAll();
-
-            //ako parameter do html() sa posle pole, ktore obsahuje vsetkych pacientov
-            return $this->html([
-                'patients' => $patients
-            ]);
-
-        } catch (\Exception $e) {
-            throw new HttpException(500, "DB chyba: " . $e->getMessage());
-        }
-    }
-
     public function add(Request $request): Response {
         return $this->html( ['patient' => new Patient()]);
     }
@@ -214,7 +198,32 @@ class PatientController extends BaseController
             throw new HttpException(500, 'Pacienta sa nepodarilo vymazať.');
         }
 
-        return $this->redirect($this->url('patient.manage'));
+        return $this->redirect($this->url('patient.index'));
+    }
+
+    public function search(Request $request): Response {
+        // Ziskanie hladaneho textu
+        $search = $request->value('search') ?? '';
+
+        // Validacia vstupu
+        if (!is_string($search) || mb_strlen($search) > 100) {
+            throw new HttpException(400, 'Neplatný vyhľadávací text.');
+        }
+
+        $search = trim($search);
+
+        // Vyhladanie pacientov
+        if ($search === '') {
+            $patients = Patient::getAll();
+        } else {
+            $patients = Patient::getAll(
+                'first_name LIKE ? OR last_name LIKE ?', //SQL dotaz na vyhladanie pacientov podla mena alebo priezviska
+                ['%' . $search . '%', '%' . $search . '%']//parametre pre SQL dotaz, ? sa nahradi %search%
+            );
+        }
+
+        // Vratenie vysledkov vo formate JSON
+        return $this->json($patients);
     }
 
 

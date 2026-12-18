@@ -85,7 +85,7 @@
                 class="manage_button"> Uložiť </button>
 
         <!-- tlacidlo zrusit, ktore presmeruje na stranku spravy oznamov, lebo nechceme nic ulozit -->
-        <a href="<?= $link->url('patient.manage') ?>" class="manage_button">
+        <a href="<?= $link->url('patient.index') ?>" class="manage_button">
             Zrušiť
         </a>
 
