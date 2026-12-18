@@ -36,26 +36,42 @@ class AuthController extends BaseController
         return $this->redirect(Configuration::LOGIN_URL);
     }
 
-    public function login(Request $request): Response
-    {
+    public function login(Request $request): Response {
         $message = null;
 
         if ($request->isPost()) {
-            $username = trim((string)$request->value('username'));
-            $password = (string)$request->value('password');
+            $username = $request->value('username');
+            $password = $request->value('password');
 
-            $logged = $this->app->getAuthenticator()->login(
-                $username,
-                $password
-            );
-
-            if ($logged) {
-                session_regenerate_id(true);
-
-                return $this->redirect($this->url('home.index'));
+            // Kontrola emailu
+            if (!is_string($username) || trim($username) === '') {
+                $message = 'Zadajte e-mail.';
+            } elseif (mb_strlen(trim($username)) > 100) {
+                $message = 'E-mail môže obsahovať najviac 100 znakov.';
+            } elseif (!filter_var(trim($username), FILTER_VALIDATE_EMAIL)) {
+                $message = 'Zadajte platnú e-mailovú adresu.';
             }
 
-            $message = 'Nesprávny e-mail alebo heslo.';
+            // Kontrola hesla
+            elseif (!is_string($password) || $password === '') {
+                $message = 'Zadajte heslo.';
+            }
+
+            // Overenie prihlasovacich udajov
+            else {
+                $logged = $this->app->getAuthenticator()->login(
+                    trim($username),
+                    $password
+                );
+
+                if ($logged) {
+                    session_regenerate_id(true);
+
+                    return $this->redirect($this->url('home.index'));
+                }
+
+                $message = 'Nesprávny e-mail alebo heslo.';
+            }
         }
 
         return $this->html([

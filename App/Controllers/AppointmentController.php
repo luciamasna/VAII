@@ -65,13 +65,13 @@ class AppointmentController extends BaseController
         // Kontrola priradeneho pacienta
         if ($patientId === null || $patientId === '') {
             $patientId = null;
-        } elseif (!is_string($patientId) || !ctype_digit($patientId) || (int)$patientId <= 0) {
-            $errors[] = 'Neplatný identifikátor pacienta.';
-            $patientId = null;
         } else {
-            $patientId = (int)$patientId;
+            $patientId = filter_var($patientId, FILTER_VALIDATE_INT);
 
-            if (Patient::getOne($patientId) === null) {
+            if ($patientId === false || $patientId <= 0) {
+                $errors[] = 'Neplatný identifikátor pacienta.';
+                $patientId = null;
+            } elseif (Patient::getOne($patientId) === null) {
                 $errors[] = 'Vybraný pacient neexistuje.';
                 $patientId = null;
             }
@@ -91,10 +91,11 @@ class AppointmentController extends BaseController
             }
         }
 
-        // Ziskanie existujuceho alebo vytvorenie noveho terminu
-        $appointment = (int)$request->value('id') > 0
-            ? $this->findAppointment($request)
-            : new Appointment();
+        $id = $request->value('id');
+
+        $appointment = ($id === null || $id === '')
+            ? new Appointment()
+            : $this->findAppointment($request);
 
         // Spracovanie validacnych chyb
         if (!empty($errors)) {
@@ -121,8 +122,15 @@ class AppointmentController extends BaseController
 
     private function findAppointment(Request $request): Appointment
     {
-        //ziska id pacienta z requestu a pokusi sa najst pacienta v databaze
-        $appointment = Appointment::getOne((int)$request->value('id'));
+        // Kontrola identifikatora terminu
+        $id = filter_var($request->value('id'), FILTER_VALIDATE_INT);
+
+        if ($id === false || $id <= 0 ) {
+            throw new HttpException(400, 'Neplatný identifikátor termínu.');
+        }
+
+        // Vyhladanie terminu v databaze
+        $appointment = Appointment::getOne($id);
         //ak pacient neexistuje, tak vyhodi 404 chybu
         if ($appointment === null) {
             throw new HttpException(404, 'Termin neexistuje.');

@@ -94,7 +94,13 @@ class AnnouncementController extends BaseController
 
         //ziska id oznamu z requestu, prevedie ho na int
         //ak je id oznamu vacsie ako 0, tak sa pokusi najst oznam v databaze, inak vytvori novy oznam
-        $announcement = (int)$request->value('id') > 0 ? $this->findAnnouncement($request) : new Announcement();
+        $id = $request->value('id');
+
+        $id = $request->value('id');
+
+        $announcement = ($id === null || $id === '')
+            ? new Announcement()
+            : $this->findAnnouncement($request);
 
         // Ak formular obsahuje chyby, znovu ho zobrazime
         if (!empty($errors)) {
@@ -125,7 +131,13 @@ class AnnouncementController extends BaseController
     private function findAnnouncement(Request $request): Announcement
     {
         //ziska id oznamu z requestu a pokusi sa najst oznam v databaze
-        $announcement = Announcement::getOne((int)$request->value('id'));
+        $id = filter_var($request->value('id'), FILTER_VALIDATE_INT);
+
+        if ($id === false || $id <= 0 ) {
+            throw new HttpException(400, 'Neplatný identifikátor oznamu.');
+        }
+
+        $announcement = Announcement::getOne($id);
         //ak oznam neexistuje, tak vyhodi 404 chybu
         if ($announcement === null) {
             throw new HttpException(404, 'Oznam neexistuje.');

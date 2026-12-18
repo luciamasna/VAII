@@ -108,9 +108,13 @@ class PatientController extends BaseController
             $errors[] = 'Adresa môže obsahovať maximálne 255 znakov.';
         }
 
-        //ziska id pacienta z requestu, prevedie ho na int
-        //ak je id pacienta vacsie ako 0, tak sa pokusi najst pacienta v databaze, inak vytvori noveho pacienta
-        $patient = (int)$request->value('id') > 0 ? $this->findPatient($request) : new Patient();
+        //ziska id pacienta z requestu
+        //ak id pacienta je null alebo prazdny retezec, tak sa pokusi najst pacienta v databaze, inak vytvori noveho pacienta
+        $id = $request->value('id');
+
+        $patient = ($id === null || $id === '')
+            ? new Patient()
+            : $this->findPatient($request);
 
         // Spracovanie validacnych chyb
         if (!empty($errors)) {
@@ -143,8 +147,15 @@ class PatientController extends BaseController
 
     private function findPatient(Request $request): Patient
     {
-        //ziska id pacienta z requestu a pokusi sa najst pacienta v databaze
-        $patient = Patient::getOne((int)$request->value('id'));
+        // Kontrola identifikatora pacienta
+        $id = filter_var($request->value('id'), FILTER_VALIDATE_INT);
+
+        if ($id === false || $id <= 0 || $id > 2147483647) {
+            throw new HttpException(400, 'Neplatný identifikátor pacienta.');
+        }
+
+        // Vyhladanie pacienta v databaze
+        $patient = Patient::getOne($id);
         //ak pacient neexistuje, tak vyhodi 404 chybu
         if ($patient === null) {
             throw new HttpException(404, 'Pacient neexistuje.');

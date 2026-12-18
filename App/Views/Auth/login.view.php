@@ -18,7 +18,9 @@
         <form method="post" action="<?= $link->url('auth.login') ?>">
             <div class="form_group">
                 <label for="username">E-mail</label>
-                <input type="email" name="username" id="username" required>
+                <input type="email" name="username" id="username"
+                       required
+                       maxlength="100">
             </div>
 
             <div class="form_group">
