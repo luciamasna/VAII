@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Framework\Core\Model;
+use Framework\DB\Connection;
 
 class Appointment extends Model
 {
@@ -58,5 +59,27 @@ class Appointment extends Model
         }
 
         return Patient::getOne($this->patient_id);
+    }
+
+    //metoda na rezervovanie terminu pre pacienta, vracia true ak sa podarilo rezervovat, inak false
+    public function book(int $patientId, string $reason): bool
+    {
+        $connection = Connection::getInstance();
+
+        $statement = $connection->prepare(
+            'UPDATE appointments
+         SET patient_id = ?, reason = ?
+         WHERE id = ?
+         AND patient_id IS NULL
+         AND appointment_date > NOW()'
+        );
+
+        $statement->execute([
+            $patientId,
+            $reason,
+            $this->getId()
+        ]);
+
+        return $statement->rowCount() === 1;
     }
 }

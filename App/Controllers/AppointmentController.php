@@ -11,6 +11,7 @@ use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 use App\Models\Patient;
 
+
 class AppointmentController extends BaseController
 {
     public function authorize(Request $request, string $action): bool
@@ -159,4 +160,6 @@ class AppointmentController extends BaseController
 
         return $this->redirect($this->url('appointment.index'));
     }
+
+
 }

@@ -165,6 +165,95 @@ class AppointmentCalendar {
 
             this.detailElement.append(deleteButton);
         }
+        if (appointment.id !== null && appointment.delete_form === null
+            && appointment.patient_name === null) {
+            this.createBookingForm(appointment);
+        }
+
+    }
+    createBookingForm(appointment) {
+        const form = document.createElement('form');
+        form.method = 'post';
+        form.action = '?c=patientDashboard&a=book';
+
+        const idInput = document.createElement('input');
+        idInput.type = 'hidden';
+        idInput.name = 'id';
+        idInput.value = appointment.id;
+
+        const label = document.createElement('label');
+        label.textContent = 'Dôvod návštevy:';
+        label.htmlFor = 'booking-reason';
+
+        const reasonInput = document.createElement('input');
+        reasonInput.type = 'text';
+        reasonInput.id = 'booking-reason';
+        reasonInput.name = 'reason';
+        reasonInput.required = true;
+        reasonInput.maxLength = 255;
+
+        const button = document.createElement('button');
+        button.type = 'submit';
+        button.className = 'manage_button';
+        button.textContent = 'Rezervovať termín';
+
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            this.bookAppointment(form, button);
+        });
+
+        form.append(idInput, label, reasonInput, button);
+        this.detailElement.append(form);
+    }
+    async bookAppointment(form, button) {
+        button.disabled = true;
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json'
+                },
+                body: new FormData(form)
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (data.success) {
+                this.removeBookedAppointment(data.appointment_id);
+                alert('Termín bol úspešne rezervovaný.');
+            }
+        } catch (error) {
+            alert('Termín sa nepodarilo rezervovať.');
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    removeBookedAppointment(id) {
+        const appointment = this.appointments.find(
+            appointment => Number(appointment.id) === Number(id)
+        );
+
+        if (!appointment) {
+            return;
+        }
+
+        const date = appointment.appointment_date.substring(0, 10);
+
+        this.appointments = this.appointments.filter(
+            appointment => Number(appointment.id) !== Number(id)
+        );
+
+        this.calendar.removeAllEvents();
+        this.calendar.addEventSource(this.createDayMarkers());
+
+        this.showAppointments(date);
     }
 
     //metoda na oznacenie vybraneho dna v kalendari
@@ -200,6 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const appointments = Array.from(document.querySelectorAll('.appointment'))
         .map((appointment) => {
             //spracuje html elementy do danych premennych
+
             const date = appointment.querySelector('.appointment_date');
             const patient = appointment.querySelector('.appointment_patient');
             const reason = appointment.querySelector('.appointment_reason');
@@ -207,6 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const deleteForm = appointment.querySelector('.appointment_delete');
             //vrati objekt s datami o termine
             return {
+                id: appointment.querySelector('input[name="id"]')?.value ?? null,
                 appointment_date: date.dateTime,
                 patient_name: patient !== null ? patient.textContent.trim() : null,
                 reason: reason !== null ? reason.textContent.trim() : null,

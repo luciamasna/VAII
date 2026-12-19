@@ -17,6 +17,7 @@
         <div hidden>
             <?php foreach ($appointments as $appointment): ?>
                 <article class="appointment">
+                    <input type="hidden" name="id" value="<?= e($appointment->getId()) ?>">
                     <time class="appointment_date"
                           datetime="<?= e($appointment->getAppointmentDate()) ?>">
                     </time>
