@@ -88,7 +88,7 @@ header .login span {
     border-radius: 12px;
     padding: 24px;
 }
-/*nastavenie bocneho panela*/
+/*-----------------nastavenie bocneho panela------------------*/
 /* Spolocny vzhlad bocnych kariet */
 .sidebar_card {
     background-color: var(--color-card);
@@ -105,9 +105,13 @@ header .login span {
 /*nastavenie rozlozenia ordinacnych hodin/osobnych udajov*/
 .sidebar_card_first dl {
     display: grid;
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     row-gap: 10px;
-    column-gap: 50px;
+    column-gap: 15px;;
+}
+.sidebar_card_first dd {
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
 /*rozlozenie bocneho panela*/

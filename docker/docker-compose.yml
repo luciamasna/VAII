@@ -14,6 +14,7 @@ services:
     image: mariadb
     volumes:
       - ./sql:/docker-entrypoint-initdb.d
+      - ./php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
       MARIADB_DATABASE: ${MARIADB_DATABASE}

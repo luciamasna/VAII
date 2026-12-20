@@ -9,6 +9,8 @@ use Framework\Http\HttpException;
 use App\Models\Appointment;
 
 
+//Sluzi na zobrazenie uctu pacienta a rezervovanie terminov
+//Zobrazuje sa iba prihlasenemu pacientovi
 class PatientDashboardController extends BaseController {
 
     public function authorize(Request $request, string $action): bool
@@ -73,7 +75,7 @@ class PatientDashboardController extends BaseController {
         }
 
         //pokusi sa rezervovat termin pre pacienta, ak sa nepodari, tak vyhodi chybu 409
-        if (!$appointment->book($patient->getId(), $reason)) {
+        if (!$appointment->book($patient->getId(), $reason)) {//tu sa vola metoda bool co je metoda modulu
             throw new HttpException(409, 'Termín už nie je dostupný.');
         }
 

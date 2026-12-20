@@ -1,0 +1,47 @@
+.about_main {
+    min-width: 0;
+}
+
+.about_description {
+    line-height: 1.6;
+}
+
+.about_gallery {
+    margin-top: 30px;
+}
+
+.gallery_photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.gallery_photo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gallery_photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.gallery_photo form {
+    align-self: flex-end;
+}
+
+@media (max-width: 1000px) {
+    .gallery_photos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery_photos {
+        grid-template-columns: 1fr;
+    }
+}

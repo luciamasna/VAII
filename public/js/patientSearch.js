@@ -14,7 +14,7 @@ class PatientSearch {
         });
     }
 
-    //asynchronna metoda
+    //AJAX - vyhladavanie pacientov
     async search() {
 
         //ziskanie hodnoty z vyhladavacieho pola

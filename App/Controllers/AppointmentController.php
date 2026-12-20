@@ -11,9 +11,11 @@ use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 use App\Models\Patient;
 
-
+//Sluzi na spravu terminov, teda pridavanie, editovanie a mazanie terminov
+//Zobrazuje sa iba asistentke
 class AppointmentController extends BaseController
 {
+
     public function authorize(Request $request, string $action): bool
     {
         return $this->user->isLoggedIn()

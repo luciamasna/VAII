@@ -134,6 +134,7 @@ class AppointmentCalendar {
 
         this.detailElement.append(heading, date, time, status);
 
+        //od tadeto to vidi iba asistentka
         if (appointment.patient_name !== null) {
             const patient = document.createElement('p');
             patient.textContent = 'Pacient: ' + appointment.patient_name;
@@ -165,6 +166,8 @@ class AppointmentCalendar {
 
             this.detailElement.append(deleteButton);
         }
+
+        //toto vidi iba pacient lebo on nema moznost editovat ani vymazat termin, ale moze si ho rezervovat
         if (appointment.id !== null && appointment.delete_form === null
             && appointment.patient_name === null) {
             this.createBookingForm(appointment);
@@ -172,7 +175,9 @@ class AppointmentCalendar {
 
     }
     createBookingForm(appointment) {
+        //vytvorim formuar na rezervaciu terminu
         const form = document.createElement('form');
+        form.classList.add('booking_form');
         form.method = 'post';
         form.action = '?c=patientDashboard&a=book';
 
@@ -199,17 +204,19 @@ class AppointmentCalendar {
 
 
         form.addEventListener('submit', (event) => {
-            event.preventDefault();
+            event.preventDefault();//zabrani sa odoslaniu formulara a spusti sa metoda bookAppointment
             this.bookAppointment(form, button);
         });
 
         form.append(idInput, label, reasonInput, button);
         this.detailElement.append(form);
     }
+    //AJAX - rezervacia terminu
     async bookAppointment(form, button) {
-        button.disabled = true;
+        button.disabled = true;//docasne zakaze tlacidlo, aby sa zabránilo viacnásobnému odoslaniu formulára
 
         try {
+            //odosleme asynchronny POST request na server s datami z formulara a caka sa na odpoved
             const response = await fetch(form.action, {
                 method: 'POST',
                 headers: {
@@ -224,39 +231,47 @@ class AppointmentCalendar {
 
             const data = await response.json();
 
+            //ak sa rezervacia podarila, tak sa odstrani rezervovany termin z kalendara a zobrazi sa sprava o uspesnej rezervacii
             if (data.success) {
                 this.removeBookedAppointment(data.appointment_id);
                 alert('Termín bol úspešne rezervovaný.');
             }
         } catch (error) {
+            //ak sa rezervacia nepodarila, tak sa zobrazi sprava o neuspesnej rezervacii
             alert('Termín sa nepodarilo rezervovať.');
         } finally {
+            //po spracovani rezervacie sa tlacidlo znovu povoli, aby sa dalo pouzit na dalsiu rezervaciu
             button.disabled = false;
         }
     }
 
     removeBookedAppointment(id) {
+        //najdenie rezervovaneho terminu v zozname terminov podla jeho id
         const appointment = this.appointments.find(
             appointment => Number(appointment.id) === Number(id)
         );
 
+        //ak sa rezervovany termin nenasiel, metoda sa ukonci
         if (!appointment) {
             return;
         }
-
+        //ziskanie datumu rezervovaneho terminu, aby sa po jeho odstraneni zobrazili volne terminy v dany den
         const date = appointment.appointment_date.substring(0, 10);
 
+        //vytvorim si nove pole terminov, ktore bude obsahovat vsetky terminy okrem toho rezervovaneho
         this.appointments = this.appointments.filter(
             appointment => Number(appointment.id) !== Number(id)
         );
 
+        //odstrani existujuce events z kalendara
         this.calendar.removeAllEvents();
+        //prida nove events do kalendara, ktore budu obsahovat oznacenie dni s volnymi terminami lebo aktualizovala som this.appointments
         this.calendar.addEventSource(this.createDayMarkers());
-
+        //zobrazi volne terminy v dany den po rezervacii
         this.showAppointments(date);
     }
 
-    //metoda na oznacenie vybraneho dna v kalendari
+    //metoda na oznacenie vybraneho dna v kalendari - vygenerovane pomocou Chatgpt
     highlightDay(date) {
         const days = this.calendarElement.querySelectorAll('.fc-daygrid-day');
 

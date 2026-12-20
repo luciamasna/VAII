@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="<?= $link->asset('css/patients.css') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/appointments.css') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/form.css') ?>">
+    <link rel="stylesheet" href="<?= $link->asset('css/about.css') ?>">
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <!-- prilozenie js scriptov-->
@@ -47,7 +48,7 @@
                 <!--toto vidia vsetci uzivatelia-->
                 <li><a href="<?= $link->url('home.index') ?>">Úvod</a></li>
                 <li>Služby</li>
-                <li>O nás</li>
+                <li><a href="<?= $link->url('about.index') ?>">O nás</a></li>
                 <li>Naša práca</li>
                 <li>Cenník</li>
                 <li>Kariéra</li>

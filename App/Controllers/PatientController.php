@@ -11,6 +11,8 @@ use Framework\Http\Responses\Response;
 use App\Models\Appointment;
 use Framework\DB\Connection;
 
+//Sluzi na spravu pacientov, teda pridavanie, editovanie a mazanie pacientov
+//Zobrazuje sa iba asistentke
 class PatientController extends BaseController
 {
 
