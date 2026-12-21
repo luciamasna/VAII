@@ -22,6 +22,7 @@
                 <label for="first_name">Meno</label>
                 <input type="text" name="first_name" id="first_name"
                        value="<?= e($values['first_name'] ?? '') ?>"
+                       pattern=".*\S.*"
                        required
                        maxlength="20">
             </div>
@@ -30,6 +31,7 @@
                 <label for="last_name">Priezvisko</label>
                 <input type="text" name="last_name" id="last_name"
                        value="<?= e($values['last_name'] ?? '') ?>"
+                       pattern=".*\S.*"
                        required
                        maxlength="20">
             </div>
@@ -38,6 +40,7 @@
                 <label for="phone">Telefón</label>
                 <input type="tel" name="phone" id="phone"
                        value="<?= e($values['phone'] ?? '') ?>"
+                       pattern="(0|\+421)[0-9]{9}"
                        required
                        maxlength="13">
             </div>
@@ -54,6 +57,7 @@
                 <label for="address">Adresa</label>
                 <input type="text" name="address" id="address"
                        value="<?= e($values['address'] ?? '') ?>"
+                       pattern=".*\S.*"
                        required
                        maxlength="255">
             </div>
@@ -62,14 +66,18 @@
                 <label for="password">Heslo</label>
                 <input type="password" name="password" id="password"
                        required
-                       minlength="10">
+                       pattern="(?=.*[A-Z])(?=.*[0-9]).*"
+                       minlength="10"
+                       maxlength="72">
             </div>
 
             <div class="form_group">
                 <label for="password_confirm">Zopakovať heslo</label>
                 <input type="password" name="password_confirm" id="password_confirm"
                        required
-                       minlength="10">
+                       pattern="(?=.*[A-Z])(?=.*[0-9]).*"
+                       minlength="10"
+                       maxlength="72">
             </div>
 
             <div class="form_actions">

@@ -9,9 +9,9 @@
 /* Vzhlad jednotlivych dni kalendara */
 #appointment-calendar .fc-daygrid-day-frame {
     background-color: var(--color-grey);
-    border-radius: 10px;
-    margin: 4px;
-    min-height: 70px;
+    border-radius: 6px;
+    margin: 2px;
+    min-height: 50px;
 }
 
 /* Zarovnanie cisla dna na stred */
@@ -21,9 +21,9 @@
 
 /* Vzhlad cisla dna */
 #appointment-calendar .fc-daygrid-day-number {
-    font-size: 22px;
+    font-size: 14px;
     font-weight: bold;
-    padding: 10px 0 0;
+    padding: 5px 0 0;
     color: var(--color-text);
 }
 
@@ -47,7 +47,7 @@
 /* Vzhlad textu oznacujuceho volne terminy */
 #appointment-calendar .fc-event-title {
     color: var(--color-primary-card);
-    font-size: 14px;
+    font-size: 10px;
     font-weight: normal;
 }
 
@@ -78,8 +78,14 @@
 
 /* Velkost navigacnych sipok */
 #appointment-calendar .fc-button .fc-icon {
-    font-size: 24px;
+    font-size: 20px;
 }
+
+/* Velkost nazvu mesiaca */
+#appointment-calendar .fc-toolbar-title {
+    font-size: 20px;
+}
+
 /* Rezervacny formular pacienta */
 .booking_form {
     display: flex;
@@ -112,6 +118,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 /* Vzhlad tlacidiel na spravovanie terminov */
@@ -158,8 +165,35 @@
 /*-------------------- Responzivny dizajn --------------------*/
 
 /* Prisposobenie hlavicky pre mensie obrazovky */
-@media (max-width: 600px) {
+/*-------------------- Responzivny dizajn --------------------*/
+
+@media (min-width: 601px) {
     .appointments_header {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+    }
+}
+
+@media (min-width: 1024px) {
+    #appointment-calendar .fc-daygrid-day-frame {
+        border-radius: 10px;
+        margin: 4px;
+        min-height: 70px;
+    }
+
+    #appointment-calendar .fc-daygrid-day-number {
+        font-size: 22px;
+        padding: 10px 0 0;
+    }
+
+    #appointment-calendar .fc-event-title {
+        font-size: 14px;
+    }
+
+    #appointment-calendar .fc-button .fc-icon {
+        font-size: 24px;
+    }
+
+    #appointment-calendar .fc-toolbar-title {
+        font-size: 1.75em;
     }
 }

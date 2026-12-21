@@ -35,6 +35,7 @@
                id="first_name"
                value="<?= e($patient->getFirstName() ?? '') ?>"
                maxlength="20"
+               pattern=".*\S.*"
                required>
     </div>
 
@@ -45,6 +46,7 @@
                id="last_name"
                value="<?= e($patient->getLastName() ?? '') ?>"
                maxlength="20"
+               pattern=".*\S.*"
                required>
     </div>
 
@@ -54,6 +56,7 @@
                name="phone"
                id="phone"
                value="<?= e($patient->getPhone() ?? '') ?>"
+               pattern="(0|\+421)[0-9]{9}"
                maxlength="13"
                required>
     </div>

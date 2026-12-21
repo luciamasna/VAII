@@ -32,6 +32,7 @@ header {
     padding: 10px; /*vytvor9 vnutorny odstup od okrajov hlavicky*/
     gap: 8px; /*vytvori medzeru medzi jednotlivymi elementami*/
     border-bottom: 2px solid #E0E8E7;/*farba a hrubka spodnej hranice hlavicky*/
+    flex-wrap: wrap;
 }
 
 /*nastavenie loga a nazvu*/
@@ -70,6 +71,20 @@ header button{
 header nav {
     display: none;
 }
+header nav.navigation_open {
+    display: block;
+    width: 100%;
+    order: 1;
+}
+
+header nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    list-style: none;
+    margin: 0;
+    padding: 15px;
+}
 
 /*skryje prihlasenie na mobiloch*/
 header .login span {
@@ -80,6 +95,7 @@ header .login span {
 
 .page_main {
     padding: 20px;
+    position: relative;
 }
 
 /* Vzhlad hlavneho obsahoveho kontajnera */
@@ -116,7 +132,22 @@ header .login span {
 
 /*rozlozenie bocneho panela*/
 .page_main aside {
-    display: none; /*skryje bočný panel na mobiloch*/
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.page_main aside.sidebar_open {
+    display: flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: var(--color-white);
+    z-index: 10;
+    box-sizing: border-box;
+    padding: 20px;
 }
 
 /*rozlozenie oznamov v bocnom paneli*/
@@ -176,14 +207,27 @@ footer .contact a {
 @media (min-width: 1024px) {
     /*----------nastavenia hlavicky*-----------*/
 
+    header {
+        flex-wrap: nowrap;
+    }
+
     /*zobrazenie navigacie na vacsich obrazovkach*/
     header nav {
         display: block;
+        width: auto;
+        order: 0;
+    }
+
+    header nav.navigation_open {
+        display: block;
+        width: auto;
+        order: 0;
     }
 
     /*nastavenie navigacie v hlavicke na vacsich obrazovkach*/
     header nav ul {
         display: flex;
+        flex-direction: row;
         gap: 15px;
         list-style: none;
         margin: 0;
@@ -217,14 +261,17 @@ footer .contact a {
     }
 
     /*zobrazenie bocneho panela na vacsich obrazovkach*/
-    .page_main aside {
+    .page_main aside,
+    .page_main aside.sidebar_open {
         display: flex;
-        flex: 1;/*nastavenie sirky bocneho panela na 1/4 sirky celej stranky*/
+        flex: 1;
         min-width: 0;
-        flex-direction: column;/*usporiada karty v bočnom paneli pod sebou*/
-        gap: 16px;/*nastavenie medzery medzi kartami*/
+        position: static;
+        width: auto;
+        min-height: auto;
+        background-color: transparent;
+        padding: 0;
     }
-
 
 
     /*----------nastavenia paticky----------*/

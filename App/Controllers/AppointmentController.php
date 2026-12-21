@@ -65,6 +65,7 @@ class AppointmentController extends BaseController
             }
         }
 
+
         // Kontrola priradeneho pacienta
         if ($patientId === null || $patientId === '') {
             $patientId = null;
@@ -100,6 +101,20 @@ class AppointmentController extends BaseController
             ? new Appointment()
             : $this->findAppointment($request);
 
+        // Kontrola duplicity terminu
+        if (empty($errors)) {
+            $existingAppointments = Appointment::getAll(
+                'appointment_date = ?',
+                [$date->format('Y-m-d H:i:s')]
+            );
+
+            foreach ($existingAppointments as $existingAppointment) {
+                if ($existingAppointment->getId() !== $appointment->getId()) {
+                    $errors[] = 'Na tento dátum a čas už existuje termín.';
+                    break;
+                }
+            }
+        }
         // Spracovanie validacnych chyb
         if (!empty($errors)) {
             $appointment->setAppointmentDate(is_string($appointmentDate) ? $appointmentDate : '');

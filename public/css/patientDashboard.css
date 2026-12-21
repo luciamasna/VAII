@@ -1,12 +1,21 @@
 /*-------- Nastavenia hlavnej casti stranky --------*/
 
+
 /* Nastavenie hlavneho nadpisu */
 .page_main h1 {
-    font-size: 36px;
+    font-size: 24px;
     line-height: 1.2;
 }
 
 /* Umoznenie zmensovania hlavnej casti stranky */
 .patientDashboard_main {
     min-width: 0;
+}
+
+/*-------- Responzivny dizajn --------*/
+
+@media (min-width: 1024px) {
+    .page_main h1 {
+        font-size: 36px;
+    }
 }

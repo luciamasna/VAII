@@ -25,7 +25,8 @@
 
             <div class="form_group">
                 <label for="password">Heslo</label>
-                <input type="password" name="password" id="password" required>
+                <input type="password" name="password" id="password"
+                       required>
             </div>
 
             <div class="form_actions">

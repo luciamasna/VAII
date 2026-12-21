@@ -92,7 +92,9 @@ class RegistrationController extends BaseController
         if (!is_string($password) || $password === '') {
             $errors[] = 'Zadajte heslo.';
         } elseif (mb_strlen($password) < 10) {
-            $errors[] = 'Heslo musí obsahovať aspoň 10 znakov.';
+            $errors[] = 'Heslo musí obsahovať minimálne 10 znakov.';
+        } elseif (strlen($password) > 72) {
+            $errors[] = 'Heslo je príliš dlhé. Môže obsahovať najviac 72 bajtov.';
         } elseif (!preg_match('/[A-Z]/', $password)) {
             $errors[] = 'Heslo musí obsahovať aspoň jedno veľké písmeno.';
         } elseif (!preg_match('/[0-9]/', $password)) {

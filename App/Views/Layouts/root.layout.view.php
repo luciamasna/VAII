@@ -27,6 +27,7 @@
     <script src="<?= $link->asset('js/libraries/fullcalendar/index.global.min.js') ?>"></script>
     <script src="<?= $link->asset('js/appointmentCalendar.js') ?>"></script>
     <script src="<?= $link->asset('js/patientSearch.js')?>"></script>
+    <script src="<?= $link->asset('js/navigation.js')?>"></script>
     <title>Zubná ambulancia</title>
 </head>
 <body>
@@ -38,7 +39,8 @@
         </div>
 
         <!-- Hamburger menu tlacidlo pre mobilnu navigaciu -->
-        <button type="button" class="hamburger" aria-label="Otvoriť navigáciu">
+        <button type="button" class="hamburger"
+                aria-label="Otvoriť navigáciu" aria-expanded="false">
             <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
 
@@ -84,7 +86,8 @@
         <?php endif; ?>
 
         <!--tlacidlo na otvorenie bocneho panelu-->
-        <button type="button" class="sidebar_button" aria-label="Otvoriť bočný panel">
+        <button type="button" class="sidebar_button"
+                aria-label="Otvoriť bočný panel" aria-expanded="false">
             <i class="fa-solid fa-table-columns" aria-hidden="true"></i>
         </button>
     </header>
