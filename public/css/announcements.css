@@ -13,6 +13,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 /*rozlozenie datumu jedneho oznamu v hlavnej casti*/
@@ -23,22 +24,6 @@
 
 /*--------------------spravovanie oznamov--------------------*/
 
-/*vzhlad tlacidiel na spravovanie*/
-.manage_button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--color-primary-card);
-    color: var(--color-white);
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    text-decoration: none;
-    font: inherit;
-    line-height: 1.2;
-    cursor: pointer;
-    box-sizing: border-box;
-}
 
 /* Nadpis jedneho oznamu a tlacidla Upravit, Vymazat - rozlozenie */
 .announcement_header {
@@ -46,6 +31,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 /* Rozlozenie tlacidiel Upravit a Vymazat */
@@ -53,17 +39,19 @@
     display: flex;
     gap: 10px;
     flex-shrink: 0;
+    flex-wrap: wrap;
+    max-width: 100%;
 }
 
 
-/* Prisposobenie tlacidiel pre mensie obrazovky - zalomenie*/
-@media (max-width: 600px) {
+/* Prisposobenie rozlozenia pre vacsie obrazovky */
+@media (min-width: 601px) {
     .announcements_header,
     .announcement_header {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
     }
 
     .announcement_actions {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
     }
 }

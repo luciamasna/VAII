@@ -31,7 +31,7 @@
                     </p>
                     <p class="announcement_date">
                         Dátum zverejnenia:
-                        <?= e($announcement->getDate()) ?>
+                        <?= date('d.m.Y', strtotime($announcement->getDate())) ?>
                     </p>
                 </article>
             <?php endforeach; ?>

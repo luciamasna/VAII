@@ -121,22 +121,6 @@
     flex-wrap: wrap;
 }
 
-/* Vzhlad tlacidiel na spravovanie terminov */
-.manage_button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--color-primary-card);
-    color: var(--color-white);
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    text-decoration: none;
-    font: inherit;
-    line-height: 1.2;
-    cursor: pointer;
-    box-sizing: border-box;
-}
 
 /* Vzhlad tlacidiel s casmi terminov */
 .appointment_time {

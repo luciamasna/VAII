@@ -5,6 +5,7 @@
     border-radius: 6px;
     padding: 12px;
     margin-bottom: 10px;
+    overflow-wrap: anywhere;
 }
 /*rozlozenie hornej casti oznamov v hlavnej casti*/
 .patients_header {
@@ -12,27 +13,12 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 
 /*--------------------spravovanie oznamov--------------------*/
 
-/*vzhlad tlacidiel na spravovanie*/
-.manage_button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--color-primary-card);
-    color: var(--color-white);
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    text-decoration: none;
-    font: inherit;
-    line-height: 1.2;
-    cursor: pointer;
-    box-sizing: border-box;
-}
 
 /* Nadpis jedneho oznamu a tlacidla Upravit, Vymazat - rozlozenie */
 .patient_header {
@@ -40,6 +26,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 /* Rozlozenie tlacidiel Upravit a Vymazat */
@@ -47,6 +34,8 @@
     display: flex;
     gap: 10px;
     flex-shrink: 0;
+    flex-wrap: wrap;
+    max-width: 100%;
 }
 
 .patient_search {
@@ -70,14 +59,3 @@
     border-radius: 5px;
 }
 
-/* Prisposobenie tlacidiel pre mensie obrazovky - zalomenie*/
-@media (max-width: 600px) {
-    .patients_header,
-    .patient_header {
-        flex-wrap: wrap;
-    }
-
-    .patient_actions {
-        flex-wrap: wrap;
-    }
-}

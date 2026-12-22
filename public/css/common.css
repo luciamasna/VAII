@@ -7,7 +7,7 @@
     --color-white: #FFFFFF;
     --color-footer: #197C78;
     --color-announcement: #E3F2EF;
-    --color-grey: #DDDDDD
+    --color-grey: #DDDDDD;
 
 }
 
@@ -92,9 +92,14 @@ header .login span {
 }
 
 /*--------nastavenia hlavnej casti stranky--------*/
+/* Nastavenie hlavnych nadpisov */
+.page_main h1 {
+    font-size: 24px;
+    line-height: 1.2;
+}
 
 .page_main {
-    padding: 20px;
+    padding: 12px;
     position: relative;
 }
 
@@ -102,7 +107,23 @@ header .login span {
 .page_main > div {
     background-color: var(--color-content);
     border-radius: 12px;
-    padding: 24px;
+    padding: 16px;
+}
+/*-------------------- Spolocny vzhlad tlacidiel --------------------*/
+
+.manage_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-primary-card);
+    color: var(--color-white);
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font: inherit;
+    line-height: 1.2;
+    cursor: pointer;
 }
 /*-----------------nastavenie bocneho panela------------------*/
 /* Spolocny vzhlad bocnych kariet */
@@ -123,7 +144,7 @@ header .login span {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     row-gap: 10px;
-    column-gap: 15px;;
+    column-gap: 15px;
 }
 .sidebar_card_first dd {
     margin: 0;
@@ -190,9 +211,9 @@ footer .adress address {
 /*nastavenie navigacie*/
 footer nav ul {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); /*nastavenie 2 stlpcov*/
-    column-gap: 70px;/*nastavenie medzery medzi stlpcami*/
-    row-gap: 5px;/*nastavenie medzery medzi riadkami*/
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 5px;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -201,6 +222,7 @@ footer nav ul {
 /*nastavenie kontaktov*/
 footer .contact a {
     display: block; /*zabezpeci, aby sa kazdy odkaz zobrazil na novom riadku*/
+    overflow-wrap: anywhere;
 }
 
 /*-------------------------------------zobrazenie pre vacsie obrazovky-------------------------------------*/
@@ -250,14 +272,19 @@ footer .contact a {
     }
 
     /*----------nastavenia hlavnej casti stranky----------*/
+    .page_main h1 {
+        font-size: 36px;
+    }
     .page_main {
         display: flex; /*usporiada hlavnu cast a bocny panel vedla seba*/
         gap: 30px; /*nastavenie medzery medzi hlavnou castou a bocnym panelom*/
+        padding: 20px;
     }
     /*nastavenia hlavnej casti*/
     .page_main > div {
         flex: 3; /*nastavenie sirky hlavnej casti na 3/4 sirky celej stranky*/
         min-width: 0;
+        padding: 24px;
     }
 
     /*zobrazenie bocneho panela na vacsich obrazovkach*/
@@ -265,7 +292,7 @@ footer .contact a {
     .page_main aside.sidebar_open {
         display: flex;
         flex: 1;
-        min-width: 0;
+        min-width: 300px;
         position: static;
         width: auto;
         min-height: auto;
@@ -274,12 +301,17 @@ footer .contact a {
     }
 
 
+
     /*----------nastavenia paticky----------*/
     footer {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
         padding: 40px 80px;
+    }
+
+    footer nav ul {
+        column-gap: 70px;
     }
 
     footer .adress {
