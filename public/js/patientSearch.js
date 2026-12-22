@@ -1,4 +1,3 @@
-
 class PatientSearch {
     constructor(searchInput, patientList) {
         this.searchInput = searchInput; //vyhladavacie pole do ktoreho asistent zadava meno pacienta

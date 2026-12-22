@@ -85,7 +85,8 @@
     <div class="form_actions">
         <!-- po kliknuti odosle formular podla toho co je vo form-->
         <button type="submit"
-                class="manage_button"> Uložiť </button>
+                class="manage_button"> Uložiť
+        </button>
 
         <!-- tlacidlo zrusit, ktore presmeruje na stranku spravy oznamov, lebo nechceme nic ulozit -->
         <a href="<?= $link->url('patient.index') ?>" class="manage_button">

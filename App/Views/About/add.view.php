@@ -8,20 +8,27 @@
     <div class="about_main">
         <h1>Pridanie fotografie</h1>
 
-        <?php foreach ($errors ?? [] as $error): ?>
-            <div class="alert alert-danger" role="alert">
-                <?= e($error) ?>
+        <?php if (!empty($errors)): ?>
+            <div class="errors">
+                <?php foreach ($errors as $error): ?>
+                    <p><?= e($error) ?></p>
+                <?php endforeach; ?>
             </div>
-        <?php endforeach; ?>
+        <?php endif; ?>
 
         <form method="post" action="<?= $link->url('about.save') ?>"
               enctype="multipart/form-data">
 
-            <label for="picture">Vyberte fotografiu</label>
 
-            <input type="file" name="picture" id="picture"
-                   accept="image/jpeg,image/png" required>
+            <label for="description">Popis fotografie</label>
+            <input type="text" name="description" id="description"
+                   maxlength="255" required>
+            <div class='form_group'>
+                <label for="picture">Vyberte fotografiu</label>
 
+                <input type="file" name="picture" id="picture"
+                       accept="image/jpeg,image/png" required>
+            </div>
             <button type="submit" class="manage_button">
                 Pridať fotografiu
             </button>

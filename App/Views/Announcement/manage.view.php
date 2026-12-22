@@ -15,7 +15,7 @@
         <?php else: ?>
             <?php foreach ($announcements as $announcement): ?>
                 <article class="announcement">
-                    <div class = "announcement_header">
+                    <div class="announcement_header">
                         <h2>
                             <?= e($announcement->getTitle()) ?>
                         </h2>

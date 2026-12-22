@@ -38,20 +38,20 @@
 
     <div class="form_group">
         <label for="patient_id">Pacient</label>
-            <select name="patient_id" id="patient_id">
-                <option value="">Voľný termín</option>
+        <select name="patient_id" id="patient_id">
+            <option value="">Voľný termín</option>
 
-                <?php foreach ($patients as $patient): ?>
-                    <option
-                            value="<?= e($patient->getId()) ?>"
-                            <?= $appointment->getPatientId() === $patient->getId()
-                                    ? 'selected'
-                                    : '' ?>
-                    >
-                        <?= e($patient->getFirstName() . ' ' . $patient->getLastName()) ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
+            <?php foreach ($patients as $patient): ?>
+                <option
+                        value="<?= e($patient->getId()) ?>"
+                        <?= $appointment->getPatientId() === $patient->getId()
+                                ? 'selected'
+                                : '' ?>
+                >
+                    <?= e($patient->getFirstName() . ' ' . $patient->getLastName()) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
     </div>
 
     <div class="form_group">
@@ -68,7 +68,8 @@
     <div class="form_actions">
         <!-- po kliknuti odosle formular podla toho co je vo form-->
         <button type="submit"
-                class="manage_button"> Uložiť </button>
+                class="manage_button"> Uložiť
+        </button>
 
         <!-- tlacidlo zrusit, ktore presmeruje na kalendar lebo nechceme nic ulozit -->
         <a href="<?= $link->url('appointment.index') ?>" class="manage_button">

@@ -1,7 +1,7 @@
 <?php
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
-<!-- uz spravovanie pacientov-->
+<!-- spravovanie pacientov-->
 <main class="page_main">
     <div class="patients_main">
         <div class="patients_header">
@@ -21,13 +21,13 @@
         </div>
 
         <div id="patient-list">
-            <!-- ak este niesu oznamy tak nemam co vypisat-->
+            <!-- ak este niesu pacienti tak nemam co vypisat-->
             <?php if (empty($patients)): ?>
                 <p>Momentálne nie sú zaregistrovaní žiadni pacienti.</p>
             <?php else: ?>
                 <?php foreach ($patients as $patient): ?>
                     <article class="patient">
-                        <div class = "patient_header">
+                        <div class="patient_header">
                             <h2>
                                 <?= e($patient->getFirstName()) . ' ' . e($patient->getLastName()) ?>
                             </h2>
@@ -36,7 +36,7 @@
                                    class="manage_button">
                                     Upraviť
                                 </a>
-                                <!-- Formulár pre vymazanie oznamu -->
+                                <!-- Formulár pre vymazanie pacienta -->
                                 <form method="post" action="<?= $link->url('patient.delete') ?>">
                                     <input type="hidden" name="id" value="<?= e($patient->getId()) ?>">
 
@@ -47,7 +47,7 @@
                             </div>
                         </div>
                         <p>
-                            Tel.č.:  <?= e($patient->getPhone()) ?> <br>
+                            Tel.č.: <?= e($patient->getPhone()) ?> <br>
                             Email: <?= e($patient->getEmail()) ?> <br>
                             Adresa: <?= e($patient->getAddress()) ?> <br>
                         </p>

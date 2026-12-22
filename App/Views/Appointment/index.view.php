@@ -1,4 +1,3 @@
-
 <!-- vidi iba zubna asistentka/lekar, lebo toto sluzi na spravu terminov, pacient to bude mat vo svojom profile-->
 <?php
 /** @var \Framework\Support\LinkGenerator $link */

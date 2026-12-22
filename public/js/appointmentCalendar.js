@@ -1,4 +1,3 @@
-
 //vytvorenie triedy kalendara
 class AppointmentCalendar {
     //konstruktor prijima ako parameter HTML element, do ktoreho sa kalendar vykresli
@@ -14,7 +13,7 @@ class AppointmentCalendar {
     //metoda na vytvorenie a vykreslenie kalendara
     init() {
         //vytvorenie novej instancie FullCalendar a nastavenie počiatočného zobrazenia a udalostí
-        this.calendar = new FullCalendar.Calendar(this.calendarElement,{
+        this.calendar = new FullCalendar.Calendar(this.calendarElement, {
             initialView: 'dayGridMonth', //nastavenie počiatočného zobrazenia na mesiac
             locale: 'sk', //nastavenie jazyka na slovenčinu
             firstDay: 1, // pondelok bude prvym dnom v tyzdni
@@ -31,7 +30,9 @@ class AppointmentCalendar {
                 this.showAppointments(clickedDay.dateStr);
             },
             //eventClick je event listener v kniznici , ktory sa spusti po kliknuti na udalost(to co je v nutri dna) v kalendari
-            eventClick: (info) => {this.showAppointments(info.event.startStr)}
+            eventClick: (info) => {
+                this.showAppointments(info.event.startStr)
+            }
         });
 
         this.calendar.render();//vykreslenie kalendara do HTML elementu
@@ -174,6 +175,7 @@ class AppointmentCalendar {
         }
 
     }
+
     createBookingForm(appointment) {
         //vytvorim formuar na rezervaciu terminu
         const form = document.createElement('form');
@@ -211,6 +213,7 @@ class AppointmentCalendar {
         form.append(idInput, label, reasonInput, button);
         this.detailElement.append(form);
     }
+
     //AJAX - rezervacia terminu
     async bookAppointment(form, button) {
         button.disabled = true;//docasne zakaze tlacidlo, aby sa zabránilo viacnásobnému odoslaniu formulára
@@ -286,7 +289,6 @@ class AppointmentCalendar {
         });
     }
 }
-
 
 
 //pridanie event listenera, ktory spusti inicializaciu kalendara po nacitani DOM

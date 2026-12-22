@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const navigation = document.querySelector('header nav');
 
     hamburger.addEventListener('click', () => {
-        //togle  - Ak element triedu nemá, pridá ju a vráti true.
+        //toggle  - Ak element triedu nemá, pridá ju a vráti true.
         //       - Ak element triedu má, odstráni ju a vráti false.
         const isOpen = navigation.classList.toggle('navigation_open');
 

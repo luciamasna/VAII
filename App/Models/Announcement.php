@@ -5,15 +5,15 @@ namespace App\Models;
 
 use Framework\Core\Model;
 
-class Announcement extends Model {
-    /*definuje, ktore atributy mozu byt hromadne nastavene pri vytvarani alebo aktualizacii modelu*/
+class Announcement extends Model
+{
     protected ?int $id = null;
     protected string $title = '';
     protected string $text = '';
     protected string $date;
 
     /**
-     * @return int
+     * @return int/null
      */
     public function getId(): ?int
     {
@@ -21,7 +21,7 @@ class Announcement extends Model {
     }
 
     /**
-     * @param int $id
+     * @param int/null $id
      */
     public function setId(?int $id): void
     {

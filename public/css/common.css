@@ -233,18 +233,15 @@ footer .contact a {
         flex-wrap: nowrap;
     }
 
-    /*zobrazenie navigacie na vacsich obrazovkach*/
-    header nav {
-        display: block;
-        width: auto;
-        order: 0;
-    }
-
+    /* Zobrazenie navigacie na vacsich obrazovkach */
+    header nav,
     header nav.navigation_open {
         display: block;
         width: auto;
         order: 0;
     }
+
+
 
     /*nastavenie navigacie v hlavicke na vacsich obrazovkach*/
     header nav ul {

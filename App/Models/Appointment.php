@@ -7,7 +7,7 @@ use Framework\DB\Connection;
 
 class Appointment extends Model
 {
-    //definule, ktore atributy mozu byt hromadne nastavene pri vytvarani alebo aktualizacii modelu
+    // Definuje, ktore atributy mozu byt hromadne nastavene
     protected static ?array $fillable = [
         'appointment_date',
         'reason'

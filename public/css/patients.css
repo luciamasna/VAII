@@ -1,4 +1,4 @@
-/*rozlozenie oznamov v hlavnej casti*/
+/*vzhlad informacii o pacientovi*/
 .patient {
     background-color: var(--color-card);
     color: var(--color-text);
@@ -7,7 +7,7 @@
     margin-bottom: 10px;
     overflow-wrap: anywhere;
 }
-/*rozlozenie hornej casti oznamov v hlavnej casti*/
+/*rozlozenie hornej casti zoznamu pacientov v hlavnej casti*/
 .patients_header {
     display: flex;
     justify-content: space-between;
@@ -17,7 +17,7 @@
 }
 
 
-/*--------------------spravovanie oznamov--------------------*/
+/*--------------------spravovanie pacientov--------------------*/
 
 
 /* Nadpis jedneho oznamu a tlacidla Upravit, Vymazat - rozlozenie */

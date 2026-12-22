@@ -16,7 +16,7 @@
             </div>
         <?php endif; ?>
 
-        <form method="post" action="<?= $link->url('registration.save') ?>" >
+        <form method="post" action="<?= $link->url('registration.save') ?>">
 
             <div class="form_group">
                 <label for="first_name">Meno</label>

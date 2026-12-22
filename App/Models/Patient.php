@@ -6,7 +6,7 @@ use Framework\Core\Model;
 
 class Patient extends Model
 {
-    //definule, ktore atributy mozu byt hromadne nastavene pri vytvarani alebo aktualizacii modelu
+    // Definuje, ktore atributy mozu byt hromadne nastavene
     protected static ?array $fillable = [
         'first_name',
         'last_name',
@@ -24,9 +24,9 @@ class Patient extends Model
     protected ?int $user_id = null;
 
     /**
-     * @return int
+     * @return int/null
      */
-    public function getUserId(): int
+    public function getUserId(): ?int
     {
         return $this->user_id;
     }
@@ -34,7 +34,7 @@ class Patient extends Model
     /**
      * @param int $user_id
      */
-    public function setUserId(int $user_id): void
+    public function setUserId(?int $user_id): void
     {
         $this->user_id = $user_id;
     }

@@ -96,8 +96,6 @@ class AnnouncementController extends BaseController
         //ak je id oznamu vacsie ako 0, tak sa pokusi najst oznam v databaze, inak vytvori novy oznam
         $id = $request->value('id');
 
-        $id = $request->value('id');
-
         $announcement = ($id === null || $id === '')
             ? new Announcement()
             : $this->findAnnouncement($request);
