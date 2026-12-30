@@ -6,7 +6,6 @@
 ?>
 
 <main class="page_main">
-    <div class="login_main">
         <h1>Prihlásenie</h1>
 
         <?php if ($message !== null): ?>
@@ -46,5 +45,4 @@
                 Zaregistrujte sa
             </a>
         </p>
-    </div>
 </main>

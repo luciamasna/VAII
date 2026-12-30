@@ -8,135 +8,144 @@ Lucia Masná
 Táto webová aplikácia má riešiť evidenciu pacientov, plánovanie a správu termínov, ako aj poskytovanie informácií o službách zubnej ambulancie. Je určená pre pacientov, ktorí si chcú pohodlne rezervovať termíny online, a pre administrátorov ambulancie, ktorí potrebujú efektívne spravovať databázu pacientov a ich návštevy.
 
 ## Role v projekte
-**Návštevník (neprihlásený používateľ)**: Má prístup k verejnej časti webovej stránky. Môže si prezerať informácie o ambulancii, poskytované služby, fotografie a aktuality. Má možnosť vytvoriť si používateľský účet alebo sa prihlásiť.
+**Návštevník (neprihlásený používateľ)**: Má prístup k verejnej časti webovej stránky. Môže si prezerať základné informácie o ambulancii, fotografie, oznamy, kontaktné údaje a ordinačné hodiny. Má možnosť vytvoriť si pacientsky účet alebo sa prihlásiť do existujúceho účtu.
 
-**Pacient**: Má prístup k svojmu používateľskému účtu, v ktorom môže spravovať osobné údaje, prezerať dostupné termíny a  zarezervovať si termín na vyšetrenia. Môže si prezerať históriu absolvovaných vyšetrení a informácie o preventívnych prehliadkach.
+**Pacient**: Má prístup k svojmu používateľskému účtu, v ktorom si môže prezerať osobné a kontaktné údaje, dostupné termíny vyšetrení a rezervovať si voľný termín.
 
-**Administrátor ambulancie**: Zodpovedá za správu pacientov, ich údajov a termínov vyšetrení. Spravuje kalendár ambulancie a zabezpečuje aktuálnosť informácií o pacientoch a ich návštevách.
-
-**Administrátor webovej stránky**: Zodpovedá za správu obsahu webovej stránky a používateľských účtov. Môže upravovať informácie o ambulancii, ponuku služieb, fotografie a publikovať aktuality. Spravuje používateľské roly a oprávnenia v systéme.
+**Administrátor ambulancie**: Zodpovedá za správu pacientov, ich osobných a kontaktných údajov a termínov vyšetrení. Zároveň zabezpečuje správu oznamov a fotogalérie ambulancie.
 
 ## Prípady použitia podľa rolí ##
 ### Návštevník (neprihlásený používateľ) ###
-- Zobrazenie základných informácií o zubnej ambulancii a poskytovaných službách.
+- Zobrazenie základných informácií o zubnej ambulancii.
 - Prezeranie fotografií ambulancie.
 - Zobrazenie aktualít a oznamov.
 - Zobrazenie kontaktných údajov a ordinačných hodín.
-- Prezeranie informácií o pracovných príležitostiach v sekcii Kariéra.
 - Registrácia nového pacientskeho účtu.
 - Prihlásenie do existujúceho používateľského účtu.
 
 ### Pacient ###
 - Prihlásenie a odhlásenie z používateľského účtu.
-- Zobrazenie a úprava vlastných osobných a kontaktných údajov (napr. adresa bydliska, telefónne číslo, e-mail).
-- Zobrazenie kalendára s dostupnými termínmi preventívnych prehliadok a stomatologických zákrokov.
-- Výber a rezervovanie voľného termínu.
-- Zobrazenie nadchádzajúcich rezervovaných termínov.
-- Zrušenie vlastnej rezervácie termínu.
-- Zobrazenie histórie absolvovaných vyšetrení a zákrokov.
-- Zobrazenie dátumu poslednej absolvovanej preventívnej prehliadky.
+- Zobrazenie vlastných osobných a kontaktných údajov.
+- Zobrazenie kalendára s dostupnými termínmi vyšetrení.
+- Zobrazenie dostupných časov vo vybraný deň.
+- Výber voľného termínu a zadanie dôvodu návštevy.
+- Rezervovanie voľného termínu
 
 ### Administrátor ambulancie ###
 - Prihlásenie a odhlásenie z používateľského účtu.
 - Zobrazenie zoznamu pacientov ambulancie.
-- Vyhľadávanie pacientov podľa mena alebo rodného čísla.
-- Pridávanie a úprava osobných a kontaktných údajov pacientov.
-- Zobrazenie kalendára ambulancie s voľnými a obsadenými termínmi.
-- Vytváranie nových termínov preventívnych prehliadok a stomatologických zákrokov.
-- Úprava a rušenie existujúcich termínov.
-- Zobrazenie informácií o pacientoch prihlásených na jednotlivé termíny.
-- Rezervovanie alebo zrušenie termínu v mene pacienta.
-
-### Administrátor webovej stránky ##
-- Prihlásenie a odhlásenie z používateľského účtu.
-- Správa používateľských účtov (vytváranie, úprava, deaktivácia).
-- Priraďovanie a úprava používateľských rolí a oprávnení.
-- Úprava základných informácií o ambulancii (adresa, kontakty, ordinačné hodiny).
-- Správa informácií o poskytovaných službách.
-- Pridávanie a odstraňovanie fotografií ambulancie.
-- Vytváranie, úprava a odstraňovanie aktualít a oznamov.
-- Správa informácií o pracovných príležitostiach v sekcii Kariéra.
+- Dynamické vyhľadávanie pacientov podľa mena alebo priezviska.
+- Pridávanie nových pacientov do evidencie ambulancie.
+- Úprava osobných a kontaktných údajov pacientov.
+- Odstraňovanie pacientov z evidencie.
+- Zobrazenie kalendára ambulancie.
+- Úprava existujúcich termínov.
+- Vytváranie nových termínov vyšetrení.
+- Úprava a odstraňovanie existujúcich termínov.
+- Zobrazenie informácií o pacientoch priradených k jednotlivým termínom.
+- Priraďovanie pacientov k voľným termínom.
+- Uvoľňovanie obsadených termínov.
+- Vytváranie, úprava a odstraňovanie oznamov.
+- Nahrávanie a odstraňovanie fotografií ambulancie.
 
 ## Plánované entity ##
-![Plánované entity](/tabs.png)
+![Plánované entity](/tab.png)
 
 ### User (Používateľ) ###
 
-Entita slúži na evidenciu používateľských účtov a zabezpečenie prihlasovania do webovej aplikácie. Obsahuje identifikačné a prihlasovacie údaje používateľov vrátane ich roly, na základe ktorej sa určujú prístupové oprávnenia.
+Entita slúži na evidenciu používateľských účtov a zabezpečenie prihlasovania do webovej aplikácie. Obsahuje prihlasovacie údaje používateľov a ich rolu, na základe ktorej sa určujú prístupové oprávnenia.
 
-**Hlavné atribúty:** id (primárny kľúč), email, username, password, role.
+Heslá používateľov sú v databáze uložené v hashovanej podobe.
 
-**Vzťahy:** Entita je prepojená s entitou Pacient prostredníctvom atribútu user_id. Používateľský účet pacienta obsahuje jeho prihlasovacie údaje, zatiaľ čo účty lekára a administrátora ambulancie nemajú záznam v tabuľke Pacient.
+**Hlavné atribúty:** id (primárny kľúč), email, username, password_hash, role.
 
-### Pacient ###
 
-Entita slúži na evidenciu pacientov zubnej ambulancie a uchovávanie ich základných osobných a kontaktných údajov. Každý pacient je jednoznačne identifikovaný rodným číslom.
+### Patient (Pacient) ###
 
-**Hlavné atribúty:** rod_cislo (primárny kľúč), user_id (cudzí kľúč), meno, priezvisko, tel_c, adresa (cudzí kľúč).
+Entita slúži na evidenciu pacientov zubnej ambulancie a uchovávanie ich osobných a kontaktných údajov.
 
-**Vzťahy:** Pacient je prepojený s používateľským účtom a adresou. Môže mať viacero rezervovaných termínov a absolvovaných termínov.
+Pacient môže byť vytvorený registráciou používateľského účtu alebo priamo zubnou asistentkou. Pacient evidovaný asistentkou nemusí mať vytvorený používateľský účet.
 
-### Termin ###
+**Hlavné atribúty:** id (primárny kľúč), user_id (cudzí kľúč), first_name, last_name, phone, address.
 
-Entita slúži na evidenciu dostupných a rezervovaných termínov preventívnych prehliadok a stomatologických zákrokov. Každý termín obsahuje dátum a čas konania a typ vyšetrenia. Obsadenosť termínu je určená priradením pacienta.
 
-**Hlavné atribúty:** id (primárny kľúč), datum, pacient (cudzí kľúč, môže byť NULL), typ_vysetrenia.
+### Appointment (Termín) ###
 
-**Vzťahy:** Termín môže byť priradený jednému pacientovi. Ak atribút pacient neobsahuje hodnotu, termín je voľný a dostupný na rezerváciu.
+Entita slúži na evidenciu voľných a rezervovaných termínov vyšetrení. Každý termín obsahuje dátum a čas konania. Obsadenosť termínu je určená priradením pacienta.
 
-### Adresa ###
+**Hlavné atribúty:** id (primárny kľúč), appointment_date, pacient_id (cudzí kľúč, môže byť NULL), reason.
 
-Entita slúži na evidenciu adries pacientov. Oddelenie adresných údajov do samostatnej tabuľky umožňuje ich prepojenie s jednotlivými pacientmi.
 
-**Hlavné atribúty:** id_adresa (primárny kľúč), ulica, cislo, mesto, psc, stat.
+### Announcement (Oznam) ###
 
-**Vzťahy:** Jedna adresa môže byť priradená viacerým pacientom, pričom každý pacient má v databáze priradenú jednu adresu.
+Entita slúži na evidenciu aktualít a oznamov zubnej ambulancie. Oznamy sú dostupné všetkým návštevníkom webovej stránky a ich správu zabezpečuje zubná asistentka.
+
+**Hlavné atribúty:** id (primárny kľúč), title, text, date.
+
+### Photo (Fotografia) ###
+
+Entita slúži na evidenciu fotografií zobrazovaných vo fotogalérii ambulancie. Samotné fotografie sú uložené v súborovom systéme a databáza obsahuje ich názvy.
+
+**Hlavné atribúty:**  id (primárny kľúč), picture, description.
 
 ## Vzťahy medzi entitami
- ### User – Pacient (1:1) ###
+ ### User – Patient (1:1) ###
 
-Každý pacient má priradený jeden používateľský účet, ktorý slúži na prihlásenie do aplikácie. Jeden používateľský účet môže byť prepojený najviac s jedným pacientom. Používateľské účty lekára a administrátora ambulancie nemusia byť prepojené s entitou Pacient.
+Jeden používateľský účet môže byť prepojený najviac s jedným pacientom. Pacient môže existovať aj bez používateľského účtu, pokiaľ bol do evidencie pridaný zubnou asistentkou.
 
-### Pacient – Adresa (N:1) ###
+Používateľský účet zubnej asistentky nie je prepojený s entitou Patient.
 
-Každý pacient má priradenú jednu adresu, pričom rovnaká adresa môže patriť viacerým pacientom, napríklad členom jednej domácnosti. Prepojenie je realizované prostredníctvom cudzieho kľúča adresa v tabuľke Pacient.
+Vzťah je realizovaný prostredníctvom jedinečného cudzieho kľúča user_id v tabuľke patients.
+### Patient – Appointment (N:1) ###
 
-### Pacient – Termin (1:N) ###
+Jeden pacient môže mať priradených viacero termínov, pričom každý termín môže byť priradený najviac jednému pacientovi.
 
-Jeden pacient môže mať rezervovaných viacero termínov, pričom každý obsadený termín patrí najviac jednému pacientovi. Termín môže existovať aj bez priradeného pacienta, čo znamená, že je voľný. Vzťah je realizovaný prostredníctvom atribútu pacient v tabuľke Termin.
+Termín môže existovať aj bez priradeného pacienta, čo znamená, že je voľný.
+
+Vzťah je realizovaný prostredníctvom cudzieho kľúča patient_id v tabuľke appointments.
+
+Entity Announcement a Photo sú samostatné entity bez priamych databázových vzťahov s ostatnými entitami.
 
 ## Hlavné stránky aplikácie
-**1. Úvodná stránka (Aktuality a oznamy)**
+**1. Úvodná stránka**
 
-Úvodná stránka sa zobrazí návštevníkovi po otvorení webovej aplikácie. Bude obsahovať aktuálne informácie, novinky a dôležité oznamy týkajúce sa zubnej ambulancie. Súčasťou stránky bude navigačná lišta umožňujúca prechod na ďalšie stránky aplikácie.
+Úvodná stránka obsahuje základný obsah webovej aplikácie a navigáciu umožňujúcu prechod na ďalšie stránky. Súčasťou stránky je bočný panel s ordinačnými hodinami, najnovšími oznamami a často kladenými otázkami.
 
 **2. O nás**
 
-Stránka bude obsahovať základné informácie o zubnej ambulancii, poskytovaných službách, kontaktné údaje a ordinačné hodiny. Súčasťou stránky bude aj fotogaléria zobrazujúca priestory a vybavenie ambulancie.
+Stránka obsahuje základné informácie o zubnej ambulancii a dynamickú fotogalériu. Prihlásená zubná asistentka má možnosť pridávať a odstraňovať fotografie.
+**3. Oznamy**
 
-**3. Kariéra**
-
-Stránka bude slúžiť na zverejňovanie informácií o voľných pracovných miestach v zubnej ambulancii. Návštevníci si budú môcť prezerať aktuálne pracovné ponuky a požiadavky na uchádzačov.
+Stránka zobrazuje aktuálne oznamy a novinky týkajúce sa zubnej ambulancie. Oznamy sú načítavané z databázy a zoradené od najnovších.
 
 **4. Prihlásenie a registrácia**
 
-Stránka umožní používateľom prihlásiť sa do existujúceho účtu a novým pacientom vytvoriť si používateľský účet. Po úspešnom prihlásení sa používateľovi sprístupní rozhranie a funkcie podľa jeho roly.
+Prihlasovací formulár umožňuje používateľom prihlásiť sa do existujúceho účtu. Registračný formulár umožňuje novým pacientom vytvoriť si používateľský účet.
 
-**5. Rezervácia termínu (Pacient)**
+Po úspešnom prihlásení sa používateľovi sprístupnia funkcionality podľa jeho používateľskej roly.
 
-Stránka bude dostupná prihláseným pacientom a umožní im prezerať si kalendár s dostupnými termínmi preventívnych prehliadok a stomatologických zákrokov. Pacient si bude môcť vybrať voľný termín a vytvoriť rezerváciu.
+**5. Môj účet (Pacient)**
 
-**6. Profil pacienta (Pacient)**
+Stránka obsahuje osobné a kontaktné údaje prihláseného pacienta a interaktívny kalendár s dostupnými termínmi vyšetrení.
 
-Stránka bude obsahovať osobné a kontaktné údaje prihláseného pacienta, ktoré si bude môcť prezerať a upravovať. Pacient tu bude mať zároveň prehľad o svojich nadchádzajúcich rezervovaných termínoch s možnosťou ich zrušenia a históriu absolvovaných vyšetrení a zákrokov.
+Pacient si môže vybrať voľný termín, zadať dôvod návštevy a vytvoriť rezerváciu bez opätovného načítania celej stránky.
 
-**7. Správa termínov (Zubná asistentka)**
+**6. Správa termínov (Zubná asistentka)**
 
-Stránka bude určená zubnej asistentke na správu termínov v ambulancii. Umožní jej vytvárať nové termíny preventívnych prehliadok a stomatologických zákrokov, upravovať alebo rušiť existujúce termíny a zobrazovať ich obsadenosť spolu s informáciami o objednaných pacientoch.
+Stránka umožňuje zubnej asistentke spravovať termíny vyšetrení prostredníctvom interaktívneho kalendára.
 
-**8. Správa pacientov (Zubná asistentka)**
+Asistentka môže vytvárať, upravovať a odstraňovať termíny, zobrazovať ich obsadenosť a informácie o objednaných pacientoch.
 
-Stránka umožní zubnej asistentke zobrazovať zoznam evidovaných pacientov, vyhľadávať konkrétnych pacientov a spravovať ich osobné a kontaktné údaje. Bude tiež umožňovať pridávanie nových pacientov do evidencie ambulancie.
+**7. Správa pacientov (Zubná asistentka)**
+
+Stránka umožňuje zobrazovať zoznam evidovaných pacientov, dynamicky vyhľadávať pacientov podľa mena alebo priezviska a spravovať ich osobné a kontaktné údaje.
+
+Asistentka môže pridávať, upravovať a odstraňovať záznamy pacientov.
+
+**8. Správa oznamov (Zubná asistentka)**
+
+Stránka umožňuje vytvárať, upravovať a odstraňovať oznamy zobrazované vo verejnej časti webovej aplikácie.
+
 
 ## Rozdelenie funkcionality
 
@@ -146,52 +155,45 @@ Základné funkcie predstavujú hlavné funkcionality webovej aplikácie, ktoré
 
 #### Verejná časť aplikácie ####
 
-- Zobrazenie aktuálnych oznamov a noviniek týkajúcich sa zubnej ambulancie.
-
-- Zobrazenie základných informácií o ambulancii, poskytovaných službách, kontaktných údajov a fotografií.
-
-- Zobrazenie informácií o voľných pracovných miestach.
-
-- Registrácia nových pacientov a prihlasovanie používateľov do aplikácie.
+- Zobrazenie základných informácií o ambulancii.
+- Zobrazenie oznamov.
+- Zobrazenie troch najnovších oznamov v bočnom paneli.
+- Zobrazenie fotogalérie ambulancie.
+- Zobrazenie kontaktných údajov a ordinačných hodín.
+- Registrácia pacientov a prihlasovanie používateľov.
 
 #### Funkcie pacienta ####
 
-- Zobrazenie a úprava vlastných osobných a kontaktných údajov.
-
-- Zobrazenie kalendára s dostupnými termínmi preventívnych prehliadok a stomatologických zákrokov.
-
-- Rezervácia voľného termínu vyšetrenia.
-
-- Zobrazenie nadchádzajúcich rezervovaných termínov a možnosť ich zrušenia.
-
-- Zobrazenie histórie absolvovaných vyšetrení a zákrokov.
+- Zobrazenie vlastných osobných a kontaktných údajov.
+- Zobrazenie kalendára s dostupnými termínmi.
+- Výber konkrétneho dátumu a času vyšetrenia.
+- Zadanie dôvodu návštevy.
+- Rezervácia voľného termínu
 
 #### Funkcie zubnej asistentky (administrátora ambulancie) ####
 
-- Zobrazenie zoznamu pacientov a vyhľadávanie konkrétnych pacientov.
-
-- Pridávanie, úprava a odstraňovanie záznamov pacientov.
-
-- Zobrazenie kalendára voľných a obsadených termínov.
-
-- Vytváranie, úprava a rušenie termínov vyšetrení.
-
-- Správa rezervácií pacientov.
+- Evidencia a správa pacientov.
+- Dynamické vyhľadávanie pacientov.
+- Správa voľných a obsadených termínov.
+- Priraďovanie pacientov k termínom vyšetrení.
+- Správa oznamov ambulancie.
+- Nahrávanie a odstraňovanie fotografií.
 
  #### Technické a bezpečnostné funkcie ####
 
 - Autentifikácia používateľov a riadenie prístupových oprávnení podľa používateľských rolí.
-
 - Validácia používateľských vstupov na strane klienta aj servera.
-
-- Bezpečné ukladanie hesiel a ochrana pred SQL injection.
-
-- Implementácia CRUD operácií nad entitami pacientov a termínov.
-
-- Využitie AJAX komunikácie pri načítavaní dostupných termínov a vyhľadávaní pacientov.
-
+- Hashovanie a overovanie hesiel používateľov.
+- Ochrana pred SQL injection pomocou parametrizovaných SQL požiadaviek.
+- Ochrana pred XSS útokmi prostredníctvom escapovania používateľských vstupov.
+- Regenerovanie identifikátora session po úspešnom prihlásení.
 - Implementácia nahrávania a správy fotografií ambulancie.
-
+- Kontrola povolených HTTP metód pri operáciách meniacich údaje.
+- Používanie databázových transakcií pri vybraných operáciách.
+- Kontrola duplicity termínov vyšetrení.
+- Ochrana pred súbežnou rezerváciou rovnakého voľného termínu.
+- Kontrola typu a veľkosti nahrávaných fotografií na strane servera.
+- Generovanie náhodných názvov nahrávaných súborov.
 - Responzívne používateľské rozhranie prispôsobené rôznym zariadeniam.
 
 ### Rozširujúce funkcie ###
@@ -199,21 +201,13 @@ Základné funkcie predstavujú hlavné funkcionality webovej aplikácie, ktoré
 Rozširujúce funkcie predstavujú doplnkové možnosti aplikácie, ktoré môžu byť implementované v závislosti od časových možností po dokončení základnej funkcionality.
 
 - Filtrovanie dostupných termínov podľa dátumu a typu vyšetrenia.
-
 - Zobrazenie dátumu poslednej absolvovanej preventívnej prehliadky pacienta.
-
 - Farebné rozlíšenie voľných a obsadených termínov v kalendári.
-
 - Zobrazenie prehľadových štatistík o počte pacientov, rezervácií a absolvovaných vyšetrení.
-
 - Možnosť pridávania, úpravy a odstraňovania aktualít a oznamov prostredníctvom administračného rozhrania.
-
 - Možnosť správy pracovných ponúk v sekcii Kariéra.
-
 - Automatické odosielanie e-mailových potvrdení o vytvorení alebo zrušení rezervácie.
-
 - Export zoznamu rezervovaných termínov.
-
 - Rozšírené vyhľadávanie a filtrovanie pacientov podľa viacerých kritérií.
 
 # Prihlasovacie udaje pre testvanie aplikacie #

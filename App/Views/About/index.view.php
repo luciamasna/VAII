@@ -1,6 +1,7 @@
 <?php
 
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
 
 use App\Configuration;
 
@@ -9,7 +10,7 @@ use App\Configuration;
 
 <!-----------Hlavna cast stranky---------->
 <main class="page_main">
-    <div class="home_main">
+    <div class="main_content">
         <h1>O nás</h1>
 
         <section class="about_description">
@@ -44,12 +45,11 @@ use App\Configuration;
                     <?php foreach ($photos as $photo): ?>
                         <article class="gallery_photo">
                             <img src="<?= e(Configuration::UPLOAD_URL . $photo->getPicture()) ?>"
-                                 alt="Fotografia ambulancie">
+                                 alt="<?= e($photo->getDescription()) ?>">
 
                             <?php if ($user->isLoggedIn() && $user->getRole() === 'assistant'): ?>
                                 <form method="post" action="<?= $link->url('about.delete') ?>">
                                     <input type="hidden" name="id" value="<?= $photo->getId() ?>">
-
                                     <button type="submit" class="manage_button">
                                         Vymazať
                                     </button>

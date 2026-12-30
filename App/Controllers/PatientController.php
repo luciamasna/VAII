@@ -11,13 +11,14 @@ use Framework\Http\Responses\Response;
 use App\Models\Appointment;
 use Framework\DB\Connection;
 
-//Sluzi na spravu pacientov, teda pridavanie, editovanie a mazanie pacientov
-//Zobrazuje sa iba asistentke
+
 class PatientController extends BaseController
 {
 
+    //sluzi na autorizaciu, ci je uzivatel prihlaseny a ma pravo pristupu k danej akcii
     public function authorize(Request $request, string $action): bool
     {
+        //akcie su dostupne len pre prihlaseneho uzivatela s rola "assistant"
         return $this->user->isLoggedIn()
             && $this->user->getRole() === 'assistant';
     }
@@ -42,6 +43,7 @@ class PatientController extends BaseController
         return $this->html( ['patient' => new Patient()]);
     }
 
+    //ulozi pacienta do databazy
     public function save(Request $request): Response {
 
         if (!$request->isPost()) {
@@ -95,9 +97,8 @@ class PatientController extends BaseController
         }
 
         //ziska id pacienta z requestu
-        //ak id pacienta je null alebo prazdny retezec, tak sa pokusi najst pacienta v databaze, inak vytvori noveho pacienta
         $id = $request->value('id');
-
+        //ak id pacienta je null alebo prazdny retezec, tak sa pokusi najst pacienta v databaze, inak vytvori noveho pacienta
         $patient = ($id === null || $id === '')
             ? new Patient()
             : $this->findPatient($request);
@@ -131,6 +132,7 @@ class PatientController extends BaseController
         return $this->redirect($this->url('patient.index'));
     }
 
+    //pomocna metoda, ktora najde pacienta v databaze podla id z requestu
     private function findPatient(Request $request): Patient
     {
         // Kontrola identifikatora pacienta
@@ -156,6 +158,7 @@ class PatientController extends BaseController
         return $this->html(['patient' => $this->findPatient($request)]);
     }
 
+    //akcia pre vymazanie pacienta
     public function delete(Request $request): Response
     {
         if (!$request->isPost()) {
@@ -203,6 +206,7 @@ class PatientController extends BaseController
         return $this->redirect($this->url('patient.index'));
     }
 
+    //akcia pre vyhladavanie pacientov podla mena alebo priezviska
     public function search(Request $request): Response {
         // Ziskanie hladaneho textu
         $search = $request->value('search') ?? '';

@@ -6,7 +6,7 @@
 ?>
 
 <main class="page_main">
-    <div class="appointments_main">
+    <div class="main_content">
 
         <h1>Upraviť termín</h1>
 

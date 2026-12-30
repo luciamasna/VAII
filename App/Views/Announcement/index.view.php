@@ -2,10 +2,9 @@
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Auth\AppUser $user */
 ?>
-<!-- zobrazuje sa kazdemu len ak je prihlasena zubna asistentka/lekar, tak mozu spravovat oznamy-->
-<!-- do buducna upravit ako su pacienti ze zubnej asistentke sa nebude ukazovat bocny panel lebo naco ale pacientovi ano-->
+<!-- zobrazuje sa kazdemu -->
 <main class="page_main">
-    <div class="announcements_main">
+    <div class="main_content">
         <div class="announcements_header">
             <h1>Oznamy</h1>
             <?php if ($user->isLoggedIn() && $user->getRole() === 'assistant'): ?>

@@ -9,21 +9,18 @@
 <html lang="sk">
 <head>
     <meta charset="UTF-8">
-    <!--Toto mi umožňuje správne zobrazenie stránky na rôznych zariadeniach -->
+    <!--Toto mi umožňuje správne zobrazenie stránky na rôznych zariadeniach aj pociatocne priblizenie na 100%-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- asset automaticky vytvori cetu ku tomu suboru -->
+    <!--------------prilozenie css stylov------------->
+    <!-- asset automaticky vytvori cestu ku tomu suboru -->
     <link rel="stylesheet" href="<?= $link->asset('css/common.css') ?>">
-    <link rel="stylesheet" href="<?= $link->asset('css/home.css') ?>">
-    <link rel="stylesheet" href="<?= $link->asset('css/patientDashboard.css') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/announcements.css') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/patients.css') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/appointments.css') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/form.css') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/about.css') ?>">
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <!-- prilozenie js scriptov-->
-    <!--prilozenie js kniznice pre kalendar-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"> <!--prilozenie font awesome kniznice pre ikonky-->
+    <!--------------prilozenie js scriptov------------->
     <script src="<?= $link->asset('js/libraries/fullcalendar/index.global.min.js') ?>"></script>
     <script src="<?= $link->asset('js/appointmentCalendar.js') ?>"></script>
     <script src="<?= $link->asset('js/patientSearch.js') ?>"></script>
@@ -34,14 +31,16 @@
 <header>
     <!-- Logo a nazov zubnej ambulancie -->
     <div class="logo_name">
-        <img class="logo" src="<?= $link->asset('images/logo.png') ?>" alt="Logo zubnej ambulancie" width="1600"
+        <img class="logo" src="<?= $link->asset('images/logo.png') ?>" alt="Logo zubnej ambulancie"
+             width="1600"
              height="1700">
         <p class="name">Zubná<br> ambulancia</p>
     </div>
 
     <!-- Hamburger menu tlacidlo pre mobilnu navigaciu -->
     <button type="button" class="hamburger"
-            aria-label="Otvoriť navigáciu" aria-expanded="false">
+            aria-label="Otvoriť navigáciu"
+            aria-expanded="false">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
     </button>
 
@@ -58,10 +57,10 @@
             <li>Kontakt</li>
             <!--toto sa zobrazi iba prihlasenym uzivatelom-->
             <?php if ($user->isLoggedIn()): ?>
-
+                <!-- ak je prihlaseny pacient-->
                 <?php if ($user->getRole() === 'patient'): ?>
                     <li><a href="<?= $link->url('patientDashboard.index') ?>">Môj účet</a></li>
-
+                <!-- ak je prihlaseny asistent -->
                 <?php elseif ($user->getRole() === 'assistant'): ?>
                     <li><a href="<?= $link->url('patient.index') ?>">Pacienti</a></li>
                     <li><a href="<?= $link->url('appointment.index') ?>">Termíny</a></li>
@@ -93,7 +92,7 @@
     </button>
 </header>
 
-
+<!--sem sa vlozia jednotlive casti stranky-->
 <?= $contentHTML ?>
 
 
@@ -119,9 +118,10 @@
     <!-- Spodna navigacia -->
     <nav>
         <ul>
+            <!--toto vidia vsetci uzivatelia-->
             <li><a href="<?= $link->url('home.index') ?>">Úvod</a></li>
             <li>Služby</li>
-            <li>O nás</li>
+            <li><a href="<?= $link->url('about.index') ?>">O nás</a></li>
             <li>Naša práca</li>
             <li>Cenník</li>
             <li>Kariéra</li>

@@ -18,12 +18,15 @@ use Framework\Http\HttpException;
  */
 class AuthController extends BaseController
 {
+    //sluzi na autorizaciu, ci je uzivatel prihlaseny a ma pravo pristupu k danej akcii
     public function authorize(Request $request, string $action): bool
     {
+        // Akcia 'index' a 'login' sú dostupné len pre neprihlásených používateľov
         if ($action === 'index' || $action === 'login') {
             return !$this->user->isLoggedIn();
         }
 
+        //akcia 'logout' je dostupná len pre prihlásených používateľov
         if ($action === 'logout') {
             return $this->user->isLoggedIn();
         }
@@ -39,6 +42,7 @@ class AuthController extends BaseController
     public function login(Request $request): Response {
         $message = null;
 
+        // Kontrola, ci je request typu POST
         if ($request->isPost()) {
             $username = $request->value('username');
             $password = $request->value('password');
@@ -59,6 +63,11 @@ class AuthController extends BaseController
 
             // Overenie prihlasovacich udajov
             else {
+
+                //zavolam metodu login() z Authenticator, ktora overi prihlasovacie udaje a vrati true alebo false
+                //v metode login zavola metodu authenticate z AppAuthenticator, ktora overi, ci existuje pouzivatel s danym emailom a heslom
+                //ak taky uzivatel existuje, vytvori sa UserIdentity a ulozi sa do session
+                //vdaka tomu ze sa ta UserIdentity ulozi do session mozem pouzivat to $user
                 $logged = $this->app->getAuthenticator()->login(
                     trim($username),
                     $password

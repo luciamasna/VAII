@@ -1,8 +1,9 @@
 <?php
+/** @var \Framework\Support\LinkGenerator $link */
 ?>
 
 <main class="page_main">
-    <div class="announcements_main">
+    <div class="main_content">
         <div class="announcements_header">
             <h1>Oznamy</h1>
             <a href="<?= $link->url('announcement.add') ?>" class="manage_button">
@@ -39,7 +40,7 @@
                     </p>
                     <p class="announcement_date">
                         Dátum zverejnenia:
-                        <?= e($announcement->getDate()) ?>
+                        <?= date('d.m.Y', strtotime($announcement->getDate())) ?>
                     </p>
                 </article>
             <?php endforeach; ?>

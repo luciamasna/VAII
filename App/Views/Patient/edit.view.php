@@ -6,7 +6,7 @@
 ?>
 
 <main class="page_main">
-    <div class="patients_main">
+    <div class="main_content">
 
         <h1>Upraviť pacienta</h1>
 

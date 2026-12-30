@@ -5,7 +5,7 @@
 ?>
 
 <main class="page_main">
-    <div class="appointments_main">
+    <div class="main_content">
         <div class="appointments_header">
             <h1>Termíny</h1>
             <a href="<?= $link->url('appointment.add') ?>" class="manage_button">

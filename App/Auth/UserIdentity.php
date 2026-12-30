@@ -4,6 +4,8 @@ namespace App\Auth;
 
 use Framework\Core\IIdentity;
 
+//reprezentuje identitu prihlaseneho uzivatela, teda jeho ID, email a rolu
+//
 class UserIdentity implements IIdentity
 {
     private int $id;

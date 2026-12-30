@@ -10,8 +10,11 @@ use App\Models\Announcement;
 
 class AnnouncementController extends BaseController
 {
+    //sluzi na autorizaciu, ci je uzivatel prihlaseny a ma pravo pristupu k danej akcii
     public function authorize(Request $request, string $action): bool
     {
+        //akcia index je dostupna kazdemu, aj neprihlasenemu uzivatelovi
+        //ostatne akcie su dostupne len pre prihlaseneho uzivatela s rola "assistant"
         return $action === 'index'
             || ($this->user->isLoggedIn()
                 && $this->user->getRole() === 'assistant');
@@ -33,7 +36,7 @@ class AnnouncementController extends BaseController
             //vyberiem len 3 najnovsie oznamy
             $latestAnnouncements = array_slice($announcements, 0, 3);
             //-------------------------------------------------------------------------------
-            //ako parameter do html() sa posle pole, ktore obsahuje vsetky oznamy a 3 najnovsie oznamy
+
             return $this->html([
                 'announcements' => $announcements,
                 'latestAnnouncements' => $latestAnnouncements
@@ -68,8 +71,10 @@ class AnnouncementController extends BaseController
         return $this->html( ['announcement' => new Announcement()]);
     }
 
+    //akcia pre ulozenie oznamu
     public function save(Request $request): Response {
 
+        //kontrola, ci je request typu POST
         if (!$request->isPost()) {
             throw new HttpException(405);
         }
@@ -93,9 +98,9 @@ class AnnouncementController extends BaseController
         }
 
         //ziska id oznamu z requestu, prevedie ho na int
-        //ak je id oznamu vacsie ako 0, tak sa pokusi najst oznam v databaze, inak vytvori novy oznam
-        $id = $request->value('id');
 
+        $id = $request->value('id');
+        //ak je id oznamu vacsie ako 0, tak sa pokusi najst oznam v databaze, inak vytvori novy oznam
         $announcement = ($id === null || $id === '')
             ? new Announcement()
             : $this->findAnnouncement($request);
@@ -126,6 +131,7 @@ class AnnouncementController extends BaseController
         return $this->redirect($this->url('announcement.index'));
     }
 
+    //pomocna metoda, ktora najde oznam v databaze podla id z requestu
     private function findAnnouncement(Request $request): Announcement
     {
         //ziska id oznamu z requestu a pokusi sa najst oznam v databaze
@@ -144,12 +150,14 @@ class AnnouncementController extends BaseController
     }
 
 
+    //akcia pre editovanie oznamu
     public function edit(Request $request): Response
     {
         //najde oznam v databaze podla id z requestu a posle ho do view
         return $this->html(['announcement' => $this->findAnnouncement($request)]);
     }
 
+    //akcia pre vymazanie oznamu
     public function delete(Request $request): Response
     {
         if (!$request->isPost()) {

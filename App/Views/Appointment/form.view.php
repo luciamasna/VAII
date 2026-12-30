@@ -14,21 +14,15 @@
         <?php endforeach; ?>
     </div>
 <?php endif; ?>
-<!-- method urcuje spôsob odosielania dát, a action urcuje URL, na ktorú sa form odosle -->
+
 <form method="post" action="<?= $link->url('appointment.save') ?>">
 
-    <!-- skryte pole pre ID terminu, aby sa vedelo, ktorý pacient sa upravuje alebo ci to je novy pacient-->
     <input type="hidden" name="id" value="<?= e($appointment->getId() ?? '') ?>">
 
     <div class="form_group">
-        <!-- label popisuje vstupne pole ktore ma id title -->
 
         <label for="appointment_date">Dátum termínu</label>
-        <!--input vstupne pole pre nazov pacienta-->
-        <!-- type="text" je jednoriadkove vstupne pole-->
-        <!--name nazov pod ktorym sa hodnota odosle-->
-        <!-- value  hodnota vo formulari bud je alebo ju uzivatel zada-->
-        <!-- required pole musi byt vyplnene-->
+
         <input type="datetime-local"
                name="appointment_date"
                id="appointment_date"
@@ -66,12 +60,10 @@
 
     <!-- div pre tlacidla ulozit a zrusit -->
     <div class="form_actions">
-        <!-- po kliknuti odosle formular podla toho co je vo form-->
         <button type="submit"
                 class="manage_button"> Uložiť
         </button>
 
-        <!-- tlacidlo zrusit, ktore presmeruje na kalendar lebo nechceme nic ulozit -->
         <a href="<?= $link->url('appointment.index') ?>" class="manage_button">
             Zrušiť
         </a>

@@ -8,22 +8,17 @@ use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 use App\Models\Announcement;
 
-//Uvodna stranka
-//Zobrazi sa kazdemu
+
 class HomeController extends BaseController
 {
+    //sluzi na autorizaciu, ci je uzivatel prihlaseny a ma pravo pristupu k danej akcii
     public function authorize(Request $request, string $action): bool
     {
+        //akcia index je dostupna kazdemu, aj neprihlasenemu uzivatelovi
         return $action === 'index';
     }
 
-    /**
-     * Displays the default home page.
-     *
-     * This action serves the main HTML view of the home page.
-     *
-     * @return Response The response object containing the rendered HTML for the home page.
-     */
+
     public function index(Request $request): Response
     {
         //---------------------------------na bocny panel-------------------------------
@@ -41,10 +36,7 @@ class HomeController extends BaseController
         //vyberiem len 3 najnovsie oznamy
         $latestAnnouncements = array_slice($announcements, 0, 3);
         //-------------------------------------------------------------------------------
-        //request je HTTP poziadavka
-        //response je HTML odpoved
-        //html() je metoda z BaseController, ktora vracia HTML odpoved
-        //automaticky sa do roo.layout.view.php vlozi obsah z home/index.view.php
+
         return $this->html([
             'latestAnnouncements' => $latestAnnouncements
         ]);

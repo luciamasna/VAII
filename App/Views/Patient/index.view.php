@@ -3,7 +3,7 @@
 ?>
 <!-- spravovanie pacientov-->
 <main class="page_main">
-    <div class="patients_main">
+    <div class="main_content">
         <div class="patients_header">
             <h1>Pacienti</h1>
             <a href="<?= $link->url('patient.add') ?>" class="manage_button">

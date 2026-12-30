@@ -1,8 +1,0 @@
-/*-------- Nastavenia hlavnej casti stranky --------*/
-
-
-/* Umoznenie zmensovania hlavnej casti stranky */
-.patientDashboard_main {
-    min-width: 0;
-}
-

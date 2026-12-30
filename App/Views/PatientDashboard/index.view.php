@@ -8,7 +8,7 @@
 <!-- profil prihlaseneho uzivatela-->
 <!-----------Hlavna cast stranky - Kalendar---------->
 <main class="page_main">
-    <div class="patientDashboard_main">
+    <div class="main_content">
         <h1>Rezervácia termínov</h1>
 
         <?php require __DIR__ . '/../Components/calendar.view.php'; ?>
@@ -49,7 +49,6 @@
                 <dt>Adresa:</dt>
                 <dd><?= e($patient->getAddress()) ?></dd>
             </dl>
-            <button>Upraviť údaje</button>
         </div>
 
         <!--Datum poslednej preventivnej prehliadky prihlaseneho uzivatela-->

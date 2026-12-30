@@ -18,7 +18,7 @@ class PatientSearch {
 
         //ziskanie hodnoty z vyhladavacieho pola
         const search = this.searchInput.value;
-        const requestId = ++this.requestId;
+        const requestId = ++this.requestId;//inkrementacia requestId, aby sa zabezpecilo, ze sa zobrazi len vysledok poslednej poziadavky
 
         try {
             //poslanie HTTP poziadavky na server s vyhladavacim retazcom
@@ -38,6 +38,7 @@ class PatientSearch {
             //ziskanie JSON dat z odpovede servera, ktore obsahuje zoznam pacientov
             const patients = await response.json();
 
+            //kontrola, ci requestId sa zhoduje s aktualnym requestId, aby sa zabezpecilo, ze sa zobrazi len vysledok poslednej poziadavky
             if (requestId === this.requestId) {
                 this.update(patients);
             }
@@ -121,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.querySelector('#patient-search');
     const patientList = document.querySelector('#patient-list');
 
+    //ak sa najde vyhladavacie pole a kontajner zoznamu pacientov, vytvori sa instancia triedy PatientSearch a inicializuje sa
     if (searchInput && patientList) {
         const patientSearch = new PatientSearch(searchInput, patientList);
         patientSearch.init();

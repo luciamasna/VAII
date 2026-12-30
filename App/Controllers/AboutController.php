@@ -15,12 +15,15 @@ use App\Configuration;
 
 class AboutController extends BaseController
 {
+    //sluzi na autorizaciu, ci je uzivatel prihlaseny a ma pravo pristupu k danej akcii
     public function authorize(Request $request, string $action): bool
     {
+        //akcia index je dostupna kazdemu, aj neprihlasenemu uzivatelovi
         if ($action === 'index') {
             return true;
         }
 
+        //ostatne akcie su dostupne len pre prihlaseneho uzivatela s rola "assistant"
         return $this->user->isLoggedIn()
             && $this->user->getRole() === 'assistant';
     }
@@ -50,16 +53,30 @@ class AboutController extends BaseController
         ]);
     }
 
+    //akcia pre pridanie novej fotografie
     public function add(Request $request): Response
     {
         return $this->html();
     }
+
+    //akcia pre ulozenie novej fotografie
     public function save(Request $request): Response
     {
+        //kontrola, ci je request typu POST
         if (!$request->isPost()) {
             throw new HttpException(405);
         }
 
+        //validacia popisuforogtafie
+        $description = $request->value('description');
+
+        if (!is_string($description) || trim($description) === ''|| mb_strlen(trim($description)) > 255) {
+            return $this->html([
+                'errors' => ['Popis fotografie je povinný a môže obsahovať maximálne 255 znakov.']
+            ], 'add');
+        }
+
+        //validacia suboru fotografie
         $file = $request->file('picture');
 
         if ($file === null || $file->getName() === '') {
@@ -81,7 +98,7 @@ class AboutController extends BaseController
             ], 'add');
         }
 
-        //kontrola typu suboru
+        //kontrola typu suboru - vygenerovane chatGPT
         $mimeType = mime_content_type($file->getFileTempPath());
 
         $extension = match ($mimeType) {
@@ -96,7 +113,7 @@ class AboutController extends BaseController
             ], 'add');
         }
 
-        //vygenerovanie nahodneho nazvu suboru, aby sa predišlo kolíziám
+        //vygenerovanie nahodneho nazvu suboru, aby sa predišlo kolíziám - vygenerovane chatgpt
         $fileName = bin2hex(random_bytes(16)) . '.' . $extension;
 
         //ulozenie suboru do adresara
@@ -107,9 +124,10 @@ class AboutController extends BaseController
         try {
             $photo = new Photo();
             $photo->setPicture($fileName);
+            $photo->setDescription($description);
             $photo->save();
         } catch (\Throwable $e) {
-            $this->deletePicture($fileName);
+            $this->deletePictureFromDisk($fileName);
 
             throw new HttpException(500, 'Fotografiu sa nepodarilo uložiť do databázy.');
         }
@@ -134,7 +152,8 @@ class AboutController extends BaseController
         return $photo;
     }
 
-    private function deletePicture(string $fileName): void
+    //odstrani subor fotografie z disku - prevzane z cvicenia a upravene
+    private function deletePictureFromDisk(string $fileName): void
     {
         $path = Configuration::UPLOAD_DIR . $fileName;
 
@@ -144,6 +163,7 @@ class AboutController extends BaseController
             }
         }
     }
+    //akcia pre vymazanie fotografie
     public function delete(Request $request): Response
     {
         if (!$request->isPost()) {
@@ -154,7 +174,7 @@ class AboutController extends BaseController
 
         $photo->delete();
 
-        $this->deletePicture($photo->getPicture());
+        $this->deletePictureFromDisk($photo->getPicture());
 
         return $this->redirect($this->url('about.index'));
     }

@@ -9,6 +9,8 @@ class Photo extends Model
     protected ?int $id = null;
     protected string $picture = '';
 
+    protected string $description = '';
+
     public function getId(): ?int
     {
         return $this->id;
@@ -22,5 +24,15 @@ class Photo extends Model
     public function setPicture(string $picture): void
     {
         $this->picture = $picture;
+    }
+
+    public function getDescription(): string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(string $description): void
+    {
+        $this->description = $description;
     }
 }

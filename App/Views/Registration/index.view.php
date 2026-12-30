@@ -5,7 +5,7 @@
 ?>
 
 <main class="page_main">
-    <div class="registration_main">
+    <div class="main_content">
         <h1>Registrácia pacienta</h1>
         <!-- Zobrazenie chýb registrácie -->
         <?php if (count($errors) > 0): ?>

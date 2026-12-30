@@ -1,3 +1,6 @@
+<?php
+/** @var \Framework\Support\LinkGenerator $link */
+?>
 <!--Bocny panel stranky-->
 <aside>
     <!-- Ordinačné hodiny -->

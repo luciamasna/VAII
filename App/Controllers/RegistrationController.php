@@ -13,8 +13,10 @@ use Framework\DB\Connection;
 
 class RegistrationController extends BaseController
 {
+    //sluzi na autorizaciu, ci je uzivatel prihlaseny a ma pravo pristupu k danej akcii
     public function authorize(Request $request, string $action): bool
     {
+        //akcie su dostupne len pre neprihlaseneho uzivatela
         return !$this->user->isLoggedIn();
     }
     public function index(Request $request): Response

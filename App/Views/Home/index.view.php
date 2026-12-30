@@ -6,28 +6,46 @@
 
 <!-----------Hlavna cast stranky---------->
 <main class="page_main">
-    <div class="home_main">
-        <h1>Hlavná časť</h1>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam viverra eros nunc, in pharetra nisi efficitur
-            vel. Morbi a arcu lacus. Sed posuere felis non velit semper vestibulum quis id nunc. Pellentesque imperdiet
-            justo non varius tristique. Morbi at condimentum massa, ac tempus nisl. Sed commodo dui et nulla molestie
-            malesuada. Curabitur turpis velit, tristique nec facilisis eu, rutrum et neque. Nullam nec lorem magna.
-            Nulla eu sem sed mauris viverra congue sit amet id neque. Vestibulum aliquam ante vitae ullamcorper semper.
-            Vivamus quam risus, cursus nec felis vel, bibendum pellentesque nunc.
+    <div class="main_content">
+        <h1>Vitajte v našej zubnej ambulancii</h1>
 
-            Etiam ac neque eget lacus congue vulputate. Fusce tempus neque diam, ac ultrices turpis fermentum quis.
-            Morbi maximus imperdiet condimentum. Sed aliquam at lectus blandit molestie. Integer mattis faucibus sapien
-            ac pharetra. Etiam feugiat condimentum lacus eget posuere. Praesent ornare augue vitae molestie interdum.
-            Vestibulum vitae justo nunc. Proin est odio, egestas nec varius vel, mollis accumsan dui.
+        <p>
+            Zdravý a krásny úsmev je dôležitou súčasťou každodenného života.
+            Naším cieľom je poskytovať kvalitnú stomatologickú starostlivosť
+            s dôrazom na individuálny prístup, pohodlie a spokojnosť každého pacienta.
+        </p>
 
-            Aliquam fringilla ipsum vitae ligula vulputate fermentum. Pellentesque vitae placerat elit. Phasellus et
-            pellentesque mauris. Aenean lobortis nisi ligula, hendrerit facilisis risus lacinia eget. Lorem ipsum dolor
-            sit amet, consectetur adipiscing elit. Suspendisse potenti. Vivamus ex dui, iaculis at enim ut, aliquet
-            iaculis velit. Curabitur sollicitudin purus ac nisi interdum, et varius ex scelerisque. Praesent bibendum a
-            velit nec pulvinar. Praesent facilisis eros sed sollicitudin pharetra. Praesent odio ipsum, mattis mattis
-            dui a, imperdiet scelerisque arcu.</p>
-        <!--Tu chce mat velky slogan a potom nejaky obkec a tlacidlo objednaj sa-->
+        <h2>Starostlivosť o váš úsmev</h2>
+
+        <p>
+            Pravidelné preventívne prehliadky a správna ústna hygiena sú základom
+            zdravých zubov. V našej ambulancii kladieme dôraz na prevenciu,
+            včasné odhalenie problémov a vytváranie príjemného prostredia
+            pre našich pacientov.
+        </p>
+
+        <h2>Rezervujte si termín online</h2>
+
+        <p>
+            Prostredníctvom našej webovej stránky si môžete jednoducho rezervovať
+            termín vyšetrenia bez nutnosti telefonického objednávania.
+            Stačí si vytvoriť používateľský účet, prihlásiť sa a vybrať si
+            dostupný termín v kalendári.
+        </p>
+
+        <h2>Buďte informovaní</h2>
+
+        <p>
+            Na našej stránke nájdete aktuálne oznamy, ordinačné hodiny,
+            kontaktné údaje a fotografie priestorov ambulancie.
+        </p>
+
+        <p>
+            Tešíme sa na vašu návštevu a veríme, že sa u nás budete cítiť príjemne.
+        </p>
     </div>
+    <!--Bocny panel stranky-->
+    <!--__DIR__ je cesta k aktualnemu suboru a ../ ide o adresar vyssie-->
     <?php require __DIR__ . '/../Components/sidebar.view.php'; ?>
 
 </main>
